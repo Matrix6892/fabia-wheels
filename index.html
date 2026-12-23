@@ -474,10 +474,17 @@
     .module-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 8px 16px;
       margin-block-end: 18px;
+    }
+
+    .module-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-inline-size: 0;
     }
 
     .module-head h2 {
@@ -486,6 +493,28 @@
       letter-spacing: -0.02em;
       font-weight: 600;
       color: var(--color-ink);
+    }
+
+    .module-where {
+      font-size: 13px;
+      line-height: 1.35;
+      color: var(--color-graphite);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stop-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: var(--radius-md);
+      background: var(--color-fog);
+      color: var(--color-ink);
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .spec-line {
@@ -777,10 +806,16 @@
       background: var(--color-paper);
       border-radius: var(--radius-xl);
       border: 1px solid var(--color-hairline);
-      padding: 24px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
+    }
+
+    .summary-head {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
     .summary-title {
@@ -791,12 +826,59 @@
       letter-spacing: -0.01em;
     }
 
-    .summary-lines {
+    .summary-route {
+      font-size: 12.5px;
+      line-height: 1.38;
+      color: var(--color-ink);
+      font-weight: 500;
+    }
+
+    .stop-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding-block-end: 14px;
-      border-block-end: 1px solid var(--color-hairline);
+      gap: 12px;
+    }
+
+    .stop-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-block-start: 12px;
+      border-block-start: 1px solid var(--color-hairline);
+    }
+
+    .stop-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+      font-size: 13.5px;
+      line-height: 1.35;
+    }
+
+    .stop-num {
+      inline-size: 20px;
+      block-size: 20px;
+      border-radius: var(--radius-md);
+      background: var(--color-fog);
+      color: var(--color-ink);
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stop-head strong {
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+
+    .stop-addr {
+      font-size: 12.5px;
+      color: var(--color-graphite);
     }
 
     .summary-line {
@@ -826,6 +908,42 @@
       white-space: nowrap;
     }
 
+    .stop-note {
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      line-height: 1.38;
+      color: var(--color-graphite);
+    }
+
+    .stop-note.is-safe {
+      background: var(--color-safe-bg);
+      box-shadow: inset 0 0 0 1px var(--color-safe-border);
+    }
+
+    .stop-note.is-safe strong {
+      color: var(--color-safe-ink);
+      font-weight: 600;
+    }
+
+    .stop-note.is-warn {
+      background: var(--color-warn-bg);
+      box-shadow: inset 0 0 0 1px var(--color-warn-border);
+    }
+
+    .stop-note.is-warn strong {
+      color: var(--color-warn-ink);
+      font-weight: 600;
+    }
+
+    .summary-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-block-start: 14px;
+      border-block-start: 1px solid var(--color-hairline);
+    }
+
     .summary-total {
       display: flex;
       align-items: baseline;
@@ -853,39 +971,13 @@
       font-size: 12px;
       line-height: 1.4;
       color: var(--color-pewter);
-      margin-block-start: -10px;
-    }
-
-    /* Modest noticeable warranty status inside Summary */
-    .warranty-status {
-      display: block;
-      padding: 11px 13px;
-      border-radius: var(--radius-xl);
-      background: var(--color-safe-bg);
-      box-shadow: inset 0 0 0 1px var(--color-safe-border);
-      font-size: 13px;
-      line-height: 1.38;
-      color: var(--color-ink);
-    }
-
-    .warranty-status strong {
-      display: block;
-      font-weight: 600;
-      color: var(--color-safe-ink);
-    }
-
-    .warranty-status small {
-      display: block;
-      font-size: 12px;
-      color: var(--color-graphite);
-      margin-block-start: 2px;
+      margin-block-start: -6px;
     }
 
     .inline-jump {
       display: inline-block;
-      margin-block-start: 5px;
-      font-size: 12.5px;
-      font-weight: 500;
+      font-size: 13px;
+      font-weight: 400;
     }
 
     /* Copy Button & Live Status */
@@ -987,44 +1079,11 @@
       color: var(--color-fail-ink);
     }
 
-    .summary-shops {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding-block-start: 14px;
-      border-block-start: 1px solid var(--color-hairline);
-    }
-
-    .summary-shops-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--color-graphite);
-    }
-
-    .shop-item {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .shop-name {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--color-ink);
-    }
-
-    .shop-address {
-      font-size: 13px;
-      line-height: 1.38;
-      color: var(--color-graphite);
-    }
-
     .shop-links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px 14px;
-      margin-block-start: 2px;
       font-size: 13px;
     }
 
@@ -1035,22 +1094,6 @@
       text-decoration: underline;
       text-decoration-color: color-mix(in srgb, var(--color-ink) 32%, transparent);
       text-underline-offset: 4px;
-    }
-
-    .et-note {
-      display: block;
-      padding: 11px 13px;
-      background: var(--color-warn-bg);
-      box-shadow: inset 0 0 0 1px var(--color-warn-border);
-      border-radius: var(--radius-xl);
-      font-size: 13px;
-      line-height: 1.42;
-      color: var(--color-graphite);
-    }
-
-    .et-note strong {
-      color: var(--color-ink);
-      font-weight: 600;
     }
 
     /* ---------- Band 3: Why These Tires (Paper #ffffff) ---------- */
@@ -1754,6 +1797,27 @@
       line-height: 1.5;
     }
 
+    .footer-addr-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-addr-group + .footer-addr-group {
+      margin-block-start: 14px;
+      padding-block-start: 12px;
+      border-block-start: 1px solid color-mix(in srgb, var(--color-mist) 24%, transparent);
+    }
+
+    .footer-addr-label {
+      font-size: 12px;
+      color: var(--color-mist);
+    }
+
+    .site-footer .shop-tel {
+      text-decoration-color: color-mix(in srgb, var(--color-paper) 45%, transparent);
+    }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 1060px) {
       .hero-grid {
@@ -2156,7 +2220,10 @@
               <!-- Шины -->
               <article class="module-card">
                 <div class="module-head">
-                  <h2>Шины, 4&nbsp;шт.</h2>
+                  <div class="module-title-group">
+                    <h2>Шины, 4&nbsp;шт.</h2>
+                    <p class="module-where"><span class="stop-tag">Заезд&nbsp;1</span> ВирбакАвто, ул.&nbsp;Доватора, 148</p>
+                  </div>
                   <div class="spec-line">
                     <span class="spec-chip">185/55&nbsp;R15</span>
                     <span class="spec-chip">86H&nbsp;XL</span>
@@ -2188,7 +2255,10 @@
               <!-- Диски -->
               <article class="module-card">
                 <div class="module-head">
-                  <h2>Литые диски Carwel, 4&nbsp;шт.&nbsp;— выберите 1 из&nbsp;3</h2>
+                  <div class="module-title-group">
+                    <h2>Литые диски Carwel, 4&nbsp;шт.&nbsp;— выберите 1 из&nbsp;3</h2>
+                    <p class="module-where"><span class="stop-tag">Заезд&nbsp;2</span> «Мосавтошина», пр.&nbsp;Королёва, 5/2</p>
+                  </div>
                   <div class="spec-line">
                     <span class="spec-chip">6J×15</span>
                     <span class="spec-chip">5×100</span>
@@ -2269,66 +2339,66 @@
 
             <!-- Сводка Зима R15 -->
             <aside class="summary-card" aria-label="Выбранный комплект Зима R15">
-              <p class="summary-title">Выбранный комплект&nbsp;— Зима R15</p>
-
-              <div class="summary-lines">
-                <div class="summary-line">
-                  <span class="item-name" id="w-sum-tire-name">Kumho WinterCraft WP52+</span>
-                  <span class="item-price" id="w-sum-tire-price">28 520&nbsp;руб.</span>
-                  <span class="item-sub">4&nbsp;шины, 185/55&nbsp;R15 86H&nbsp;XL, ВирбакАвто</span>
-                </div>
-                <div class="summary-line">
-                  <span class="item-name" id="w-sum-rim-name">Carwel Имлес SB</span>
-                  <span class="item-price" id="w-sum-rim-price">29 240&nbsp;руб.</span>
-                  <span class="item-sub">4&nbsp;диска, 6J×15, 5×100, ET43, 57,1&nbsp;мм</span>
-                </div>
+              <div class="summary-head">
+                <p class="summary-title">Выбранный комплект&nbsp;— Зима R15</p>
+                <p class="summary-route">2&nbsp;магазина (2&nbsp;заезда): шины и&nbsp;диски в&nbsp;разных точках</p>
               </div>
 
-              <div class="summary-total">
-                <span class="summary-total-label">Итого</span>
-                <span class="summary-total-value" id="w-sum-total">57 760&nbsp;руб.</span>
-              </div>
-              <p class="summary-total-note">Без&nbsp;доставки, крепежа и&nbsp;работ</p>
-
-              <div class="warranty-status">
-                <strong>Защита от&nbsp;грыж 1&nbsp;год включена</strong>
-                <small>ВирбакАвто, одним чеком&nbsp;— акция до&nbsp;31.12.2026</small>
-                <a class="inline-jump" href="#warranty-winter">Условия гарантии ↓</a>
-              </div>
-
-              <div class="copy-wrap">
-                <button type="button" class="btn-ember copy-button" command="--copy-kit" commandfor="w-kit-payload" data-copy-mode="winter">
-                  <svg class="btn-icon icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h2"/></svg><svg class="btn-icon icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>
-                  <span>Скопировать комплект</span>
-                </button>
-                <span class="copy-status" role="status"></span>
-              </div>
-              <textarea id="w-kit-payload" hidden readonly></textarea>
-
-              <div class="summary-shops" id="w-sum-shops">
-                <p class="summary-shops-title">Где купить</p>
-                <div class="shop-item">
-                  <span class="shop-name">Шины&nbsp;— ВирбакАвто</span>
-                  <span class="shop-address">Ул.&nbsp;Доватора, 148, код шин 1961427</span>
+              <div class="stop-list">
+                <div class="stop-block">
+                  <div class="stop-head">
+                    <span class="stop-num">1</span>
+                    <strong>ВирбакАвто</strong>
+                    <span class="stop-addr">ул.&nbsp;Доватора, 148</span>
+                  </div>
+                  <div class="summary-line">
+                    <span class="item-name" id="w-sum-tire-name">Kumho WinterCraft WP52+</span>
+                    <span class="item-price" id="w-sum-tire-price">28 520&nbsp;руб.</span>
+                    <span class="item-sub">4&nbsp;шины, 185/55&nbsp;R15 86H&nbsp;XL, код 1961427</span>
+                  </div>
+                  <div class="stop-note is-safe"><strong>Защита от&nbsp;грыж 1&nbsp;год</strong>&nbsp;— одним чеком до&nbsp;31.12.2026</div>
                   <div class="shop-links">
                     <a class="shop-tel" href="tel:+78006007715">+7&nbsp;800&nbsp;600-77-15</a>
-                    <a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-kumho-1961427/" target="_blank" rel="noopener noreferrer">Шины ↗</a>
+                    <a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-kumho-1961427/" target="_blank" rel="noopener noreferrer">Карточка ↗</a>
+                    <a class="inline-jump" href="#warranty-winter">Гарантия ↓</a>
                   </div>
                 </div>
-                <div class="shop-item">
-                  <span class="shop-name">Диски&nbsp;— «Мосавтошина»</span>
-                  <span class="shop-address">Пр.&nbsp;Королёва, 5/2. Уточните дату выдачи.</span>
+
+                <div class="stop-block">
+                  <div class="stop-head">
+                    <span class="stop-num">2</span>
+                    <strong>«Мосавтошина»</strong>
+                    <span class="stop-addr">пр.&nbsp;Королёва, 5/2</span>
+                  </div>
+                  <div class="summary-line">
+                    <span class="item-name" id="w-sum-rim-name">Carwel Имлес SB</span>
+                    <span class="item-price" id="w-sum-rim-price">29 240&nbsp;руб.</span>
+                    <span class="item-sub">4&nbsp;диска, 6J×15, 5×100, ET43, 57,1&nbsp;мм</span>
+                  </div>
+                  <div class="stop-note is-warn">Уточните дату выдачи и&nbsp;вылет <strong>ET43 (43&nbsp;мм)</strong></div>
                   <div class="shop-links">
                     <a class="shop-tel" href="tel:+78633332830">+7&nbsp;863&nbsp;333-28-30</a>
-                    <a id="w-sum-rim-link" href="https://mosautoshina.ru/catalog/wheel/carwel/imles/6-15-5-100-43-sb-57.1-/" target="_blank" rel="noopener noreferrer">Диски ↗</a>
+                    <a id="w-sum-rim-link" href="https://mosautoshina.ru/catalog/wheel/carwel/imles/6-15-5-100-43-sb-57.1-/" target="_blank" rel="noopener noreferrer">Карточка ↗</a>
+                    <a class="inline-jump" href="#vin-quote-winter">Проверка по&nbsp;VIN ↓</a>
                   </div>
                 </div>
               </div>
 
-              <p class="et-note">
-                Перед оплатой уточните вылет диска: нужен <strong>ET43 (43&nbsp;мм)</strong>.
-                <a class="inline-jump" href="#vin-quote-winter">Текст для&nbsp;проверки по&nbsp;VIN ↓</a>
-              </p>
+              <div class="summary-footer">
+                <div class="summary-total">
+                  <span class="summary-total-label">Итого</span>
+                  <span class="summary-total-value" id="w-sum-total">57 760&nbsp;руб.</span>
+                </div>
+                <p class="summary-total-note">За&nbsp;оба заезда, без&nbsp;доставки, крепежа и&nbsp;работ</p>
+                <div class="copy-wrap">
+                  <button type="button" class="btn-ember copy-button" command="--copy-kit" commandfor="w-kit-payload" data-copy-mode="winter">
+                    <svg class="btn-icon icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h2"/></svg><svg class="btn-icon icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>
+                    <span>Скопировать комплект</span>
+                  </button>
+                  <span class="copy-status" role="status"></span>
+                </div>
+                <textarea id="w-kit-payload" hidden readonly></textarea>
+              </div>
             </aside>
           </div>
         </section>
@@ -2471,7 +2541,10 @@
               <!-- Шины + выбор продавца -->
               <article class="module-card">
                 <div class="module-head">
-                  <h2>Шины, 4&nbsp;шт.</h2>
+                  <div class="module-title-group">
+                    <h2>Шины, 4&nbsp;шт.</h2>
+                    <p class="module-where"><span class="stop-tag">Заезд&nbsp;1</span> Шинсервис, ул.&nbsp;Доватора, 148</p>
+                  </div>
                   <div class="spec-line">
                     <span class="spec-chip">205/45&nbsp;R16</span>
                     <span class="spec-chip">87W&nbsp;XL</span>
@@ -2502,7 +2575,10 @@
               <!-- Диски -->
               <article class="module-card">
                 <div class="module-head">
-                  <h2>Литые диски Carwel, 4&nbsp;шт.&nbsp;— выберите 1 из&nbsp;3</h2>
+                  <div class="module-title-group">
+                    <h2>Литые диски Carwel, 4&nbsp;шт.&nbsp;— выберите 1 из&nbsp;3</h2>
+                    <p class="module-where"><span class="stop-tag">Заезд&nbsp;2</span> «Мосавтошина», пр.&nbsp;Королёва, 5/2</p>
+                  </div>
                   <div class="spec-line">
                     <span class="spec-chip">6,5J×16</span>
                     <span class="spec-chip">5×100</span>
@@ -2583,66 +2659,66 @@
 
             <!-- Сводка Лето R16 -->
             <aside class="summary-card" aria-label="Выбранный комплект Лето R16">
-              <p class="summary-title">Выбранный комплект&nbsp;— Лето R16</p>
-
-              <div class="summary-lines">
-                <div class="summary-line">
-                  <span class="item-name" id="s-sum-tire-name">Kumho Ecsta PS71</span>
-                  <span class="item-price" id="s-sum-tire-price">33 000&nbsp;руб.</span>
-                  <span class="item-sub" id="s-sum-tire-sub">4&nbsp;шины, 205/45&nbsp;R16 87W&nbsp;XL, Шинсервис</span>
-                </div>
-                <div class="summary-line">
-                  <span class="item-name" id="s-sum-rim-name">Carwel Неро BK</span>
-                  <span class="item-price" id="s-sum-rim-price">33 080&nbsp;руб.</span>
-                  <span class="item-sub">4&nbsp;диска, 6,5J×16, 5×100, ET43, 57,1&nbsp;мм</span>
-                </div>
+              <div class="summary-head">
+                <p class="summary-title">Выбранный комплект&nbsp;— Лето R16</p>
+                <p class="summary-route">2&nbsp;магазина (2&nbsp;заезда): шины и&nbsp;диски в&nbsp;разных точках</p>
               </div>
 
-              <div class="summary-total">
-                <span class="summary-total-label">Итого</span>
-                <span class="summary-total-value" id="s-sum-total">66 080&nbsp;руб.</span>
-              </div>
-              <p class="summary-total-note">Без&nbsp;доставки, крепежа и&nbsp;работ</p>
-
-              <div class="warranty-status" id="s-sum-warranty">
-                <strong>Защита от&nbsp;грыж 1&nbsp;год включена</strong>
-                <small>Шинсервис, комплект 4&nbsp;шин&nbsp;— акция до&nbsp;31.12.2026</small>
-                <a class="inline-jump" href="#warranty-summer">Условия гарантии ↓</a>
-              </div>
-
-              <div class="copy-wrap">
-                <button type="button" class="btn-ember copy-button" command="--copy-kit" commandfor="s-kit-payload" data-copy-mode="summer">
-                  <svg class="btn-icon icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h2"/></svg><svg class="btn-icon icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>
-                  <span>Скопировать комплект</span>
-                </button>
-                <span class="copy-status" role="status"></span>
-              </div>
-              <textarea id="s-kit-payload" hidden readonly></textarea>
-
-              <div class="summary-shops" id="s-sum-shops">
-                <p class="summary-shops-title">Где купить</p>
-                <div class="shop-item">
-                  <span class="shop-name">Шины&nbsp;— Шинсервис</span>
-                  <span class="shop-address">Ул.&nbsp;Доватора, 148. Гарантия 1&nbsp;год до&nbsp;31.12.2026.</span>
+              <div class="stop-list">
+                <div class="stop-block">
+                  <div class="stop-head">
+                    <span class="stop-num">1</span>
+                    <strong>Шинсервис</strong>
+                    <span class="stop-addr">ул.&nbsp;Доватора, 148</span>
+                  </div>
+                  <div class="summary-line">
+                    <span class="item-name" id="s-sum-tire-name">Kumho Ecsta PS71</span>
+                    <span class="item-price" id="s-sum-tire-price">33 000&nbsp;руб.</span>
+                    <span class="item-sub" id="s-sum-tire-sub">4&nbsp;шины, 205/45&nbsp;R16 87W&nbsp;XL</span>
+                  </div>
+                  <div class="stop-note is-safe"><strong>Защита от&nbsp;грыж 1&nbsp;год</strong>&nbsp;— комплект 4&nbsp;шин до&nbsp;31.12.2026</div>
                   <div class="shop-links">
                     <a class="shop-tel" href="tel:+78007007633">+7&nbsp;800&nbsp;700-76-33</a>
-                    <a href="https://rostov-na-donu.shinservice.ru/catalog/kumho/summer/ps71/205-45-R16/87W/?idx=838425" target="_blank" rel="noopener noreferrer">Шины ↗</a>
+                    <a href="https://rostov-na-donu.shinservice.ru/catalog/kumho/summer/ps71/205-45-R16/87W/?idx=838425" target="_blank" rel="noopener noreferrer">Карточка ↗</a>
+                    <a class="inline-jump" href="#warranty-summer">Гарантия ↓</a>
                   </div>
                 </div>
-                <div class="shop-item">
-                  <span class="shop-name">Диски&nbsp;— «Мосавтошина»</span>
-                  <span class="shop-address">Пр.&nbsp;Королёва, 5/2. Уточните дату выдачи.</span>
+
+                <div class="stop-block">
+                  <div class="stop-head">
+                    <span class="stop-num">2</span>
+                    <strong>«Мосавтошина»</strong>
+                    <span class="stop-addr">пр.&nbsp;Королёва, 5/2</span>
+                  </div>
+                  <div class="summary-line">
+                    <span class="item-name" id="s-sum-rim-name">Carwel Неро BK</span>
+                    <span class="item-price" id="s-sum-rim-price">33 080&nbsp;руб.</span>
+                    <span class="item-sub">4&nbsp;диска, 6,5J×16, 5×100, ET43, 57,1&nbsp;мм</span>
+                  </div>
+                  <div class="stop-note is-warn">Уточните дату выдачи и&nbsp;вылет <strong>ET43 (43&nbsp;мм)</strong></div>
                   <div class="shop-links">
                     <a class="shop-tel" href="tel:+78633332830">+7&nbsp;863&nbsp;333-28-30</a>
-                    <a id="s-sum-rim-link" href="https://mosautoshina.ru/catalog/wheel/carwel/nero/6.5-16-5-100-43-bk-57.1-/" target="_blank" rel="noopener noreferrer">Диски ↗</a>
+                    <a id="s-sum-rim-link" href="https://mosautoshina.ru/catalog/wheel/carwel/nero/6.5-16-5-100-43-bk-57.1-/" target="_blank" rel="noopener noreferrer">Карточка ↗</a>
+                    <a class="inline-jump" href="#vin-quote-summer">Проверка по&nbsp;VIN ↓</a>
                   </div>
                 </div>
               </div>
 
-              <p class="et-note">
-                Перед оплатой уточните вылет диска: нужен <strong>ET43 (43&nbsp;мм)</strong>.
-                <a class="inline-jump" href="#vin-quote-summer">Текст для&nbsp;проверки по&nbsp;VIN ↓</a>
-              </p>
+              <div class="summary-footer">
+                <div class="summary-total">
+                  <span class="summary-total-label">Итого</span>
+                  <span class="summary-total-value" id="s-sum-total">66 080&nbsp;руб.</span>
+                </div>
+                <p class="summary-total-note">За&nbsp;оба заезда, без&nbsp;доставки, крепежа и&nbsp;работ</p>
+                <div class="copy-wrap">
+                  <button type="button" class="btn-ember copy-button" command="--copy-kit" commandfor="s-kit-payload" data-copy-mode="summer">
+                    <svg class="btn-icon icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h2"/></svg><svg class="btn-icon icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>
+                    <span>Скопировать комплект</span>
+                  </button>
+                  <span class="copy-status" role="status"></span>
+                </div>
+                <textarea id="s-kit-payload" hidden readonly></textarea>
+              </div>
             </aside>
           </div>
         </section>
@@ -2807,7 +2883,7 @@
                 <tbody>
                   <tr>
                     <td class="rank-col">1</td>
-                    <td><a href="https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/winterreifen/185-65-r15-2026/continental-wintercontact-ts-870-id-5202/" target="_blank" rel="noopener noreferrer">Continental WinterContact TS <span class="nowrap">870 ↗</span></a></td>
+                    <td><a href="https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/winterreifen/185-65-r15-2026/continental-wintercontact-ts-870-id-5202/" target="_blank" rel="noopener noreferrer">Continental WinterContact <span class="nowrap">TS&nbsp;870 ↗</span></a></td>
                     <td class="num-col">2,2<span class="grade-sub is-good">хорошо</span></td>
                     <td class="num-col">44,5</td>
                     <td class="num-col">36,1</td>
@@ -2936,7 +3012,7 @@
                         <td class="num-cell" data-label="4 шины">26 160<small>4 × 6 540</small></td>
                         <td data-label="Наличие">4&nbsp;шт.</td>
                         <td data-label="Гарантия"><a class="guarantee-yes" href="https://www.virbacavto.ru/action/rasshirennaya-garantiya-na-shiny-v-seti-virbacauto-/" target="_blank" rel="noopener noreferrer">1&nbsp;год</a></td>
-                        <td>На&nbsp;2 360&nbsp;руб. дешевле с&nbsp;той же гарантией сети. Лимит скорости ниже штатного для&nbsp;105&nbsp;л.с. (T&nbsp;— 190&nbsp;км/ч вместо 210&nbsp;км/ч)&nbsp;— уточните допуск.</td>
+                        <td>На&nbsp;2 360&nbsp;руб. дешевле с&nbsp;той же гарантией сети. Лимит скорости ниже штатного для&nbsp;105&nbsp;л.с. (T&nbsp;— <span class="nowrap">190&nbsp;км/ч</span> вместо <span class="nowrap">210&nbsp;км/ч</span>)&nbsp;— уточните допуск.</td>
                       </tr>
                       <tr>
                         <td><span class="rank-badge">3</span></td>
@@ -3192,20 +3268,28 @@
       </div>
       <div>
         <h3>Магазины в&nbsp;Ростове-на-Дону</h3>
-        <ul class="footer-list">
-          <li>
-            <strong>Шинсервис</strong> — ул.&nbsp;Доватора, 148<br>
-            <a class="shop-tel" href="tel:+78007007633">+7&nbsp;800&nbsp;700-76-33</a>
-          </li>
-          <li>
-            <strong>ВирбакАвто</strong> — ул.&nbsp;Доватора, 148<br>
-            <a class="shop-tel" href="tel:+78006007715">+7&nbsp;800&nbsp;600-77-15</a>
-          </li>
-          <li>
-            <strong>«Мосавтошина»</strong> — пр.&nbsp;Королёва, 5/2<br>
-            <a class="shop-tel" href="tel:+78633332830">+7&nbsp;863&nbsp;333-28-30</a>
-          </li>
-        </ul>
+        <div class="footer-addr-group">
+          <p class="footer-addr-label">ул.&nbsp;Доватора, 148&nbsp;— шины</p>
+          <ul class="footer-list">
+            <li>
+              <strong>ВирбакАвто</strong> (зима R15)<br>
+              <a class="shop-tel" href="tel:+78006007715">+7&nbsp;800&nbsp;600-77-15</a>
+            </li>
+            <li>
+              <strong>Шинсервис</strong> (лето R16)<br>
+              <a class="shop-tel" href="tel:+78007007633">+7&nbsp;800&nbsp;700-76-33</a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-addr-group">
+          <p class="footer-addr-label">пр.&nbsp;Королёва, 5/2&nbsp;— все диски</p>
+          <ul class="footer-list">
+            <li>
+              <strong>«Мосавтошина»</strong> (диски R15 и&nbsp;R16)<br>
+              <a class="shop-tel" href="tel:+78633332830">+7&nbsp;863&nbsp;333-28-30</a>
+            </li>
+          </ul>
+        </div>
       </div>
       <div>
         <h3>Штатные размеры</h3>
@@ -3278,16 +3362,54 @@
     const formatPlainRub = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " руб.";
 
     function buildVinQuote(rimName, rimSpec) {
-      const specText = rimSpec.replace("DIA ", "с\u00A0центральным отверстием\u00A0");
+      const specText = rimSpec.replace(", DIA ", " с\u00A0центральным отверстием\u00A0");
       return `«У\u00A0меня Škoda Fabia II Monte Carlo 1.2\u00A0TSI. Проверьте по\u00A0VIN, подходят\u00A0ли диски ${rimName} (${specText}). Подберите болты и\u00A0примерьте передний диск до\u00A0установки шин».`;
+    }
+
+    function buildKitPayload(kit, rim, warrantyLine) {
+      const total = kit.tire.price + rim.price;
+      const sameShop = kit.tire.shop === kit.rimShop.name;
+      const header = sameShop
+        ? `Покупка в 1 магазине (${kit.tire.shop}): шины и диски в одном месте.`
+        : "Покупка в 2 магазинах (2 заезда): шины и диски в разных точках.";
+      const lines = [
+        `Škoda Fabia II (5J) Monte Carlo 1.2 TSI — ${kit.label}`,
+        header,
+        ""
+      ];
+      if (sameShop) {
+        lines.push(
+          `${kit.tire.shop}, ${kit.rimShop.address}, ${kit.tire.phone}`,
+          `- Шины (4 шт.): ${kit.tire.name}, ${kit.tire.spec} — ${formatPlainRub(kit.tire.price)} (4 × ${formatPlainRub(kit.tire.unit)})`,
+          `  ${kit.tire.url}`,
+          `- Диски (4 шт.): ${rim.name} (${rim.finish}), ${kit.rimSpec} — ${formatPlainRub(rim.price)} (4 × ${formatPlainRub(rim.unit)})`,
+          `  ${rim.url}`
+        );
+      } else {
+        lines.push(
+          `1. ${kit.tire.shop} — ${kit.tire.address}, ${kit.tire.phone}`,
+          `   Шины (4 шт.): ${kit.tire.name}, ${kit.tire.spec} — ${formatPlainRub(kit.tire.price)} (4 × ${formatPlainRub(kit.tire.unit)})`,
+          `   ${kit.tire.url}`,
+          "",
+          `2. ${kit.rimShop.name} — ${kit.rimShop.address}, ${kit.rimShop.phone}`,
+          `   Диски (4 шт.): ${rim.name} (${rim.finish}), ${kit.rimSpec} — ${formatPlainRub(rim.price)} (4 × ${formatPlainRub(rim.unit)})`,
+          `   ${rim.url}`
+        );
+      }
+      lines.push(
+        "",
+        `Итого за комплект: ${formatPlainRub(total)} (${sameShop ? "без" : "за оба заезда, без"} доставки, крепежа и работ)`,
+        warrantyLine,
+        "Перед оплатой уточните вылет диска: нужен ET43 (43 мм)."
+      );
+      return lines.join("\n");
     }
 
     function updateSummer() {
       const rimIdx = Number(document.querySelector('input[name="summer-rim"]:checked')?.value || 0);
       const s = DATA.summer;
-      const tire = s.tire;
       const rim = s.rims[rimIdx];
-      const total = tire.price + rim.price;
+      const total = s.tire.price + rim.price;
 
       document.getElementById("s-sum-rim-name").textContent = rim.name;
       document.getElementById("s-sum-rim-price").textContent = formatRub(rim.price);
@@ -3295,22 +3417,11 @@
       document.getElementById("tab-summer-price").textContent = formatRub(total);
       document.getElementById("s-sum-rim-link").href = rim.url;
       document.getElementById("vin-quote-summer").textContent = buildVinQuote(rim.name, s.rimSpec);
-
-      document.getElementById("s-kit-payload").value = [
-        "Škoda Fabia II (5J) Monte Carlo 1.2 TSI — Лето R16",
-        "",
-        `Шины (4 шт.): ${tire.name}, ${tire.spec} — ${formatPlainRub(tire.price)} (4 × ${formatPlainRub(tire.unit)})`,
-        `  ${tire.shop}, ${tire.address}, ${tire.phone}`,
-        `  ${tire.url}`,
-        "",
-        `Диски (4 шт.): ${rim.name} (${rim.finish}), ${s.rimSpec} — ${formatPlainRub(rim.price)} (4 × ${formatPlainRub(rim.unit)})`,
-        `  ${s.rimShop.name}, ${s.rimShop.address}, ${s.rimShop.phone}`,
-        `  ${rim.url}`,
-        "",
-        `Итого за комплект: ${formatPlainRub(total)} (без доставки, крепежа и работ)`,
-        "Гарантия от грыж и порезов: 1 год (Шинсервис, акция до 31.12.2026).",
-        "Перед оплатой уточните вылет диска: нужен ET43 (43 мм)."
-      ].join("\n");
+      document.getElementById("s-kit-payload").value = buildKitPayload(
+        s,
+        rim,
+        "Гарантия от грыж и порезов: 1 год (Шинсервис, акция до 31.12.2026)."
+      );
     }
 
     function updateWinter() {
@@ -3325,22 +3436,11 @@
       document.getElementById("tab-winter-price").textContent = formatRub(total);
       document.getElementById("w-sum-rim-link").href = rim.url;
       document.getElementById("vin-quote-winter").textContent = buildVinQuote(rim.name, w.rimSpec);
-
-      document.getElementById("w-kit-payload").value = [
-        "Škoda Fabia II (5J) Monte Carlo 1.2 TSI — Зима R15",
-        "",
-        `Шины (4 шт.): ${w.tire.name}, ${w.tire.spec} — ${formatPlainRub(w.tire.price)} (4 × ${formatPlainRub(w.tire.unit)})`,
-        `  ${w.tire.shop}, ${w.tire.address}, ${w.tire.phone}`,
-        `  ${w.tire.url}`,
-        "",
-        `Диски (4 шт.): ${rim.name} (${rim.finish}), ${w.rimSpec} — ${formatPlainRub(rim.price)} (4 × ${formatPlainRub(rim.unit)})`,
-        `  ${w.rimShop.name}, ${w.rimShop.address}, ${w.rimShop.phone}`,
-        `  ${rim.url}`,
-        "",
-        `Итого за комплект: ${formatPlainRub(total)} (без доставки, крепежа и работ)`,
-        "Гарантия от грыж и порезов: 1 год (ВирбакАвто, одним чеком до 31.12.2026).",
-        "Перед оплатой уточните вылет диска: нужен ET43 (43 мм)."
-      ].join("\n");
+      document.getElementById("w-kit-payload").value = buildKitPayload(
+        w,
+        rim,
+        "Гарантия от грыж и порезов: 1 год (ВирбакАвто, одним чеком до 31.12.2026)."
+      );
     }
 
     document.querySelectorAll('input[name="summer-rim"]').forEach((el) => el.addEventListener("change", updateSummer));
