@@ -29,6 +29,14 @@
       --color-safe-bg: #edf8f2;
       --color-safe-border: color-mix(in srgb, #15803d 30%, transparent);
 
+      /* Semantic Caution (ET43) & Failure (ADAC неудовл., copy error) — distinct from interactive Ember */
+      --color-warn-ink: #9a3412;
+      --color-warn-bg: #fff7ed;
+      --color-warn-border: color-mix(in srgb, #c2410c 32%, transparent);
+      --color-fail-ink: #b91c1c;
+      --color-fail-bg: #fef2f2;
+      --color-fail-border: color-mix(in srgb, #b91c1c 30%, transparent);
+
       /* Typography */
       --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
@@ -39,7 +47,7 @@
       /* Layout */
       --max-w: 1200px;
       --gutter: clamp(16px, 3vw, 32px);
-      --section-pad: clamp(36px, 5vw, 56px);
+      --section-pad: clamp(28px, 3.6vw, 44px);
     }
 
     *, *::before, *::after {
@@ -75,7 +83,14 @@
       text-decoration: underline;
       text-decoration-color: color-mix(in srgb, var(--color-ink) 32%, transparent);
       text-underline-offset: 4px;
-      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    p, .tire-proof, .tire-meta, .alt-intro, .caveat-note, .delta-callout, .footnotes {
+      text-wrap: pretty;
     }
 
     a:hover {
@@ -152,40 +167,19 @@
       font-weight: 500;
     }
 
-    .topbar-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 20px;
-    }
-
-    .topbar-link {
-      color: var(--color-paper);
-      text-decoration: none;
-      font-weight: 500;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .topbar-link:hover {
-      color: var(--color-ember);
-    }
-
     /* ---------- Hero & Season Tabs (Paper #ffffff) ---------- */
     .hero {
       background: var(--color-paper);
-      padding-block: clamp(28px, 4vw, 44px) 0;
+      padding-block: clamp(20px, 2.8vw, 30px) 0;
       border-block-end: 1px solid var(--color-hairline);
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: 24px 36px;
+      gap: 20px 36px;
       align-items: end;
-      padding-block-end: clamp(24px, 3.2vw, 34px);
+      padding-block-end: clamp(16px, 2.2vw, 22px);
     }
 
     .hero h1 {
@@ -251,8 +245,8 @@
       font-weight: 500;
     }
 
-    .ember-inline {
-      color: var(--color-ember-hover);
+    .warn-inline {
+      color: var(--color-warn-ink);
       font-weight: 600;
     }
 
@@ -291,7 +285,6 @@
       display: inline-flex;
       align-items: baseline;
       gap: 10px;
-      transition: color 0.15s ease;
     }
 
     .tab-btn .tab-price {
@@ -400,9 +393,9 @@
     }
 
     .scale-pill.is-fail {
-      background: color-mix(in srgb, var(--color-ember) 8%, var(--color-paper));
-      border-color: color-mix(in srgb, var(--color-ember) 34%, transparent);
-      color: var(--color-ember-hover);
+      background: var(--color-fail-bg);
+      border-color: var(--color-fail-border);
+      color: var(--color-fail-ink);
     }
 
     .th-hint {
@@ -428,7 +421,7 @@
     }
 
     .grade-sub.is-fail {
-      color: var(--color-ember-hover);
+      color: var(--color-fail-ink);
     }
 
     #warranty-summer,
@@ -521,8 +514,9 @@
     }
 
     .spec-chip.is-critical {
-      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ember) 48%, transparent);
-      background: color-mix(in srgb, var(--color-ember) 6%, var(--color-paper));
+      color: var(--color-warn-ink);
+      box-shadow: inset 0 0 0 1px var(--color-warn-border);
+      background: var(--color-warn-bg);
     }
 
     .spec-chip.is-safe {
@@ -622,11 +616,7 @@
 
     .code-tag {
       display: inline-block;
-      padding: 3px 8px;
-      border-radius: var(--radius-md);
-      background: var(--color-fog);
-      font-size: 12px;
-      font-weight: 500;
+      font-size: 13px;
       color: var(--color-graphite);
       font-variant-numeric: tabular-nums;
     }
@@ -639,7 +629,6 @@
       flex: none;
       display: inline-block;
       background: var(--color-paper);
-      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .choice-card:has(input:checked) .radio-dot {
@@ -666,7 +655,6 @@
       border: 2px solid transparent;
       box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-mist) 75%, transparent);
       background: var(--color-paper);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
       overflow: hidden;
     }
 
@@ -893,6 +881,13 @@
       margin-block-start: 2px;
     }
 
+    .inline-jump {
+      display: inline-block;
+      margin-block-start: 5px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
     /* Copy Button & Live Status */
     .copy-wrap {
       position: relative;
@@ -920,7 +915,6 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: background-color 0.15s ease;
     }
 
     .btn-ember:hover {
@@ -945,7 +939,6 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: border-color 0.15s ease, color 0.15s ease;
       text-decoration: none;
     }
 
@@ -991,7 +984,7 @@
     }
 
     .copy-button[data-failed] + .copy-status {
-      color: var(--color-ember);
+      color: var(--color-fail-ink);
     }
 
     .summary-shops {
@@ -1039,18 +1032,16 @@
       font-weight: 500;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
-      text-decoration: none;
-    }
-
-    .shop-tel:hover {
       text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--color-ink) 32%, transparent);
+      text-underline-offset: 4px;
     }
 
     .et-note {
       display: block;
       padding: 11px 13px;
-      background: color-mix(in srgb, var(--color-ember) 5%, var(--color-paper));
-      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ember) 34%, transparent);
+      background: var(--color-warn-bg);
+      box-shadow: inset 0 0 0 1px var(--color-warn-border);
       border-radius: var(--radius-xl);
       font-size: 13px;
       line-height: 1.42;
@@ -1902,7 +1893,7 @@
 
       .data-table th,
       .data-table td {
-        padding: 8px 5px 8px 0;
+        padding: 8px 7px 8px 0;
       }
 
       .data-table tr.is-pick td:first-child {
@@ -2044,10 +2035,6 @@
         line-height: 1.3;
       }
 
-      .tab-extra {
-        display: none;
-      }
-
       .info-actions .copy-wrap {
         flex-direction: column;
         align-items: stretch;
@@ -2065,7 +2052,6 @@
     }
 
     @media print {
-      .topbar-nav,
       .tablist,
       .copy-wrap,
       details:not([open]) {
@@ -2110,12 +2096,8 @@
     <div class="container topbar-inner">
       <div class="topbar-meta">
         <strong>Škoda Fabia II (5J) Monte Carlo</strong>
-        <span>1.2 TSI · Ростов-на-Дону · цены на 23 декабря 2026 года</span>
+        <span>1.2&nbsp;TSI, Ростов-на-Дону, цены на&nbsp;23&nbsp;декабря 2026&nbsp;года</span>
       </div>
-      <nav class="topbar-nav" aria-label="Разделы страницы">
-        <a class="topbar-link" id="nav-warranty-link" href="#warranty-winter">Условия гарантии ↓</a>
-        <a class="topbar-link" id="nav-vin-link" href="#vin-quote-winter">Проверка по VIN ↓</a>
-      </nav>
     </div>
   </div>
 
@@ -2123,8 +2105,8 @@
     <div class="container">
       <div class="hero-grid">
         <div>
-          <h1>Шины и диски для Škoda Fabia</h1>
-          <p class="hero-lead">Зимний R15 и летний R16 — со штатными параметрами и защитой от грыж на 1&nbsp;год.</p>
+          <h1>Шины и&nbsp;диски для&nbsp;Škoda Fabia</h1>
+          <p class="hero-lead">Зимний R15 и&nbsp;летний R16&nbsp;— со&nbsp;штатными параметрами и&nbsp;защитой от&nbsp;грыж на&nbsp;1&nbsp;год.</p>
         </div>
         <dl class="fitment-strip" aria-label="Ключевые параметры комплекта">
           <div class="factoid">
@@ -2137,10 +2119,10 @@
           </div>
           <div class="factoid">
             <dt>Вылет диска</dt>
-            <dd><span class="ember-inline">ET43</span></dd>
+            <dd><span class="warn-inline">ET43</span></dd>
           </div>
           <div class="factoid">
-            <dt>Защита от грыж</dt>
+            <dt>Защита от&nbsp;грыж</dt>
             <dd><span class="safe-inline">1&nbsp;год</span></dd>
           </div>
         </dl>
@@ -2149,15 +2131,15 @@
       <div class="tablist" role="tablist" aria-label="Разделы подбора">
         <button type="button" class="tab-btn" role="tab" id="tab-winter" aria-selected="true">
           <span>Зима R15</span>
-          <span class="tab-price">57 760&nbsp;руб.<span class="tab-extra"> · с гарантией</span></span>
+          <span class="tab-price" id="tab-winter-price">57 760&nbsp;руб.</span>
         </button>
         <button type="button" class="tab-btn" role="tab" id="tab-summer" aria-selected="false" tabindex="-1">
           <span>Лето R16</span>
-          <span class="tab-price">66 080&nbsp;руб.<span class="tab-extra"> · с гарантией</span></span>
+          <span class="tab-price" id="tab-summer-price">66 080&nbsp;руб.</span>
         </button>
         <button type="button" class="tab-btn tab-btn-secondary" role="tab" id="tab-tests" aria-selected="false" tabindex="-1">
-          <span>Тесты и наличие</span>
-          <span class="tab-price">ADAC · Ростов</span>
+          <span>Тесты и&nbsp;наличие</span>
+          <span class="tab-price">ADAC, Ростов</span>
         </button>
       </div>
     </div>
@@ -2176,9 +2158,9 @@
                 <div class="module-head">
                   <h2>Шины, 4&nbsp;шт.</h2>
                   <div class="spec-line">
-                    <span class="spec-chip">185/55 R15</span>
-                    <span class="spec-chip">86H XL</span>
-                    <span class="spec-chip is-safe">Гарантия от грыж 1&nbsp;год</span>
+                    <span class="spec-chip">185/55&nbsp;R15</span>
+                    <span class="spec-chip">86H&nbsp;XL</span>
+                    <span class="spec-chip is-safe">Гарантия от&nbsp;грыж 1&nbsp;год</span>
                   </div>
                 </div>
                 <div class="tire-layout">
@@ -2193,11 +2175,11 @@
                         <span class="price-unit">4 × 7 130&nbsp;руб.</span>
                       </div>
                     </div>
-                    <p class="tire-proof">Индекс 86H XL (до 210&nbsp;км/ч и 530&nbsp;кг на шину — штатный запас для 105&nbsp;л.с.) в наличии в Ростове. В тесте ADAC 2026 тормозной путь — 35,3&nbsp;м на мокром и 43,8&nbsp;м на сухом асфальте.</p>
-                    <p class="tire-meta">ВирбакАвто, ул.&nbsp;Доватора, 148 (доступно 6&nbsp;шин). Защита от грыж 1&nbsp;год при покупке четырёх шин одним чеком до 31.12.2026.</p>
+                    <p class="tire-proof">Индекс 86H&nbsp;XL (до&nbsp;210&nbsp;км/ч и&nbsp;530&nbsp;кг на&nbsp;шину&nbsp;— штатный запас для&nbsp;105&nbsp;л.с.) в&nbsp;наличии в&nbsp;Ростове. В&nbsp;тесте ADAC&nbsp;2026 тормозной путь&nbsp;— 35,3&nbsp;м на&nbsp;мокром и&nbsp;43,8&nbsp;м на&nbsp;сухом асфальте.</p>
+                    <p class="tire-meta">ВирбакАвто, ул.&nbsp;Доватора, 148 (доступно 6&nbsp;шин). Защита от&nbsp;грыж 1&nbsp;год при&nbsp;покупке четырёх шин одним чеком до&nbsp;31.12.2026.</p>
                     <div class="tire-actions">
                       <span class="code-tag">Код товара: 1961427</span>
-                      <a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-kumho-1961427/" target="_blank" rel="noopener noreferrer">Карточка шин в ВирбакАвто ↗</a>
+                      <a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-kumho-1961427/" target="_blank" rel="noopener noreferrer">Карточка шин в&nbsp;ВирбакАвто ↗</a>
                     </div>
                   </div>
                 </div>
@@ -2206,7 +2188,7 @@
               <!-- Диски -->
               <article class="module-card">
                 <div class="module-head">
-                  <h2>Литые диски Carwel, 4&nbsp;шт. — выберите 1 из 3</h2>
+                  <h2>Литые диски Carwel, 4&nbsp;шт.&nbsp;— выберите 1 из&nbsp;3</h2>
                   <div class="spec-line">
                     <span class="spec-chip">6J×15</span>
                     <span class="spec-chip">5×100</span>
@@ -2248,7 +2230,7 @@
                         <span class="radio-dot" aria-hidden="true"></span>
                         <span>Гамма AB</span>
                       </span>
-                      <span class="rim-finish">Чёрный с полировкой</span>
+                      <span class="rim-finish">Чёрный с&nbsp;полировкой</span>
                       <span class="rim-price-row">
                         <strong>31 520&nbsp;руб.</strong>
                         <span class="delta-tag">+2 280&nbsp;руб.</span>
@@ -2270,7 +2252,7 @@
                         <span class="radio-dot" aria-hidden="true"></span>
                         <span>Волга 178 AB</span>
                       </span>
-                      <span class="rim-finish">Чёрный с полировкой</span>
+                      <span class="rim-finish">Чёрный с&nbsp;полировкой</span>
                       <span class="rim-price-row">
                         <strong>31 520&nbsp;руб.</strong>
                         <span class="delta-tag">+2 280&nbsp;руб.</span>
@@ -2287,18 +2269,18 @@
 
             <!-- Сводка Зима R15 -->
             <aside class="summary-card" aria-label="Выбранный комплект Зима R15">
-              <p class="summary-title">Выбранный комплект · Зима R15</p>
+              <p class="summary-title">Выбранный комплект&nbsp;— Зима R15</p>
 
               <div class="summary-lines">
                 <div class="summary-line">
                   <span class="item-name" id="w-sum-tire-name">Kumho WinterCraft WP52+</span>
                   <span class="item-price" id="w-sum-tire-price">28 520&nbsp;руб.</span>
-                  <span class="item-sub">4 шины · 185/55 R15 86H XL</span>
+                  <span class="item-sub">4&nbsp;шины, 185/55&nbsp;R15 86H&nbsp;XL, ВирбакАвто</span>
                 </div>
                 <div class="summary-line">
                   <span class="item-name" id="w-sum-rim-name">Carwel Имлес SB</span>
                   <span class="item-price" id="w-sum-rim-price">29 240&nbsp;руб.</span>
-                  <span class="item-sub">4 диска · 6J×15, 5×100, ET43, 57,1&nbsp;мм</span>
+                  <span class="item-sub">4&nbsp;диска, 6J×15, 5×100, ET43, 57,1&nbsp;мм</span>
                 </div>
               </div>
 
@@ -2306,11 +2288,12 @@
                 <span class="summary-total-label">Итого</span>
                 <span class="summary-total-value" id="w-sum-total">57 760&nbsp;руб.</span>
               </div>
-              <p class="summary-total-note">Без доставки, крепежа и работ</p>
+              <p class="summary-total-note">Без&nbsp;доставки, крепежа и&nbsp;работ</p>
 
               <div class="warranty-status">
-                <strong>Защита от грыж 1&nbsp;год включена</strong>
-                <small>ВирбакАвто, одним чеком · акция до 31.12.2026</small>
+                <strong>Защита от&nbsp;грыж 1&nbsp;год включена</strong>
+                <small>ВирбакАвто, одним чеком&nbsp;— акция до&nbsp;31.12.2026</small>
+                <a class="inline-jump" href="#warranty-winter">Условия гарантии ↓</a>
               </div>
 
               <div class="copy-wrap">
@@ -2325,7 +2308,7 @@
               <div class="summary-shops" id="w-sum-shops">
                 <p class="summary-shops-title">Где купить</p>
                 <div class="shop-item">
-                  <span class="shop-name">Шины — ВирбакАвто</span>
+                  <span class="shop-name">Шины&nbsp;— ВирбакАвто</span>
                   <span class="shop-address">Ул.&nbsp;Доватора, 148, код шин 1961427</span>
                   <div class="shop-links">
                     <a class="shop-tel" href="tel:+78006007715">+7&nbsp;800&nbsp;600-77-15</a>
@@ -2333,7 +2316,7 @@
                   </div>
                 </div>
                 <div class="shop-item">
-                  <span class="shop-name">Диски — «Мосавтошина»</span>
+                  <span class="shop-name">Диски&nbsp;— «Мосавтошина»</span>
                   <span class="shop-address">Пр.&nbsp;Королёва, 5/2. Уточните дату выдачи.</span>
                   <div class="shop-links">
                     <a class="shop-tel" href="tel:+78633332830">+7&nbsp;863&nbsp;333-28-30</a>
@@ -2344,6 +2327,7 @@
 
               <p class="et-note">
                 Перед оплатой уточните вылет диска: нужен <strong>ET43 (43&nbsp;мм)</strong>.
+                <a class="inline-jump" href="#vin-quote-winter">Текст для&nbsp;проверки по&nbsp;VIN ↓</a>
               </p>
             </aside>
           </div>
@@ -2353,11 +2337,11 @@
         <section class="band-paper" id="warranty-winter" aria-label="Защита от грыж и проверка по VIN для зимы R15">
           <div class="container info-grid">
             <article class="paper-card">
-              <h2>Защита от грыж на 1&nbsp;год — условия в ВирбакАвто</h2>
+              <h2>Защита от&nbsp;грыж на&nbsp;1&nbsp;год&nbsp;— условия в&nbsp;ВирбакАвто</h2>
               <div class="warranty-list">
-                <p><strong>Как оформить:</strong> в ВирбакАвто купите четыре одинаковые шины одним чеком. Попросите заполнить гарантийный сертификат. Сохраните его и чеки; для обращения понадобится СТС или ПТС.</p>
-                <p><strong>Что покрывает:</strong> по программе сети для Kumho, Maxxis и Delinte покрываются вздутие боковины (грыжа) при механическом повреждении каркаса и сквозные порезы боковины. Один ремонт или одна замена на шину. Остаток протектора от 4&nbsp;мм, дата и серийный номер должны читаться.</p>
-                <p><strong>Сроки и исключения:</strong> акция действует до <strong>31.12.2026</strong>. Среди исключений — езда на пониженном давлении и повреждения из-за неподходящего диска. Сравнительных испытаний этих боковин на удар в выбранных размерах нет.</p>
+                <p><strong>Как оформить:</strong> в&nbsp;ВирбакАвто купите четыре одинаковые шины одним чеком. Попросите заполнить гарантийный сертификат. Сохраните его и&nbsp;чеки; для&nbsp;обращения понадобится СТС или ПТС.</p>
+                <p><strong>Что покрывает:</strong> по&nbsp;программе сети для&nbsp;Kumho, Maxxis и&nbsp;Delinte покрываются вздутие боковины (грыжа) при&nbsp;механическом повреждении каркаса и&nbsp;сквозные порезы боковины. Один ремонт или одна замена на&nbsp;шину. Остаток протектора от&nbsp;4&nbsp;мм, дата и&nbsp;серийный номер должны читаться.</p>
+                <p><strong>Сроки и&nbsp;исключения:</strong> акция действует до <strong>31.12.2026</strong>. Среди исключений&nbsp;— езда на&nbsp;пониженном давлении и&nbsp;повреждения из-за неподходящего диска. Сравнительных испытаний этих боковин на&nbsp;удар в&nbsp;выбранных размерах нет.</p>
               </div>
               <div class="warranty-links">
                 <a href="https://www.virbacavto.ru/action/rasshirennaya-garantiya-na-shiny-v-seti-virbacauto-/" target="_blank" rel="noopener noreferrer">Правила ВирбакАвто ↗</a>
@@ -2366,16 +2350,16 @@
               <details class="sub-disclosure">
                 <summary>Гарантии производителей: Hankook, Ikon, Gislaved</summary>
                 <div class="sub-body">
-                  <p><a href="https://hankook-warranty.ru/" target="_blank" rel="noopener noreferrer">Hankook ↗</a> — комплект от четырёх шин, регистрация за 30 дней. Действует для участвующих точек до 28 февраля 2027 года. Включены W616 и K135; участие конкретной покупки проверьте при оформлении.</p>
-                  <p><a href="https://ikontyres.ru/aktsii/rasshirennaya-garantiya" target="_blank" rel="noopener noreferrer">Ikon ↗</a> — годовая программа для Character Snow 2 включает вздутия. Подтвердите даты действия и активацию для своего чека.</p>
-                  <p><a href="https://gislaved-tire.ru/service/war-pas/" target="_blank" rel="noopener noreferrer">Gislaved ↗</a> — зарегистрируйте чек за 30 дней. Для Soft Frost 200 предусмотрена скидка при возврате по правилам производителя.</p>
+                  <p><a href="https://hankook-warranty.ru/" target="_blank" rel="noopener noreferrer">Hankook ↗</a> — комплект от&nbsp;четырёх шин, регистрация за&nbsp;30&nbsp;дней. Действует для&nbsp;участвующих точек до&nbsp;28&nbsp;февраля 2027&nbsp;года. Включены W616 и&nbsp;K135; участие конкретной покупки проверьте при&nbsp;оформлении.</p>
+                  <p><a href="https://ikontyres.ru/aktsii/rasshirennaya-garantiya" target="_blank" rel="noopener noreferrer">Ikon ↗</a> — годовая программа для&nbsp;Character Snow&nbsp;2 включает вздутия. Подтвердите даты действия и&nbsp;активацию для&nbsp;своего чека.</p>
+                  <p><a href="https://gislaved-tire.ru/service/war-pas/" target="_blank" rel="noopener noreferrer">Gislaved ↗</a> — зарегистрируйте чек за&nbsp;30&nbsp;дней. Для&nbsp;Soft Frost&nbsp;200 предусмотрена скидка при&nbsp;возврате по&nbsp;правилам производителя.</p>
                 </div>
               </details>
             </article>
 
             <article class="paper-card">
-              <h2>Проверка по VIN — текст для продавца</h2>
-              <p class="quote-box" id="vin-quote-winter">«У меня Škoda Fabia II Monte Carlo 1.2 TSI. Проверьте по VIN, подходят ли диски 6J×15, 5×100, ET43 с центральным отверстием 57,1&nbsp;мм. Подберите болты и примерьте передний диск до установки шин».</p>
+              <h2>Проверка по&nbsp;VIN&nbsp;— текст для&nbsp;продавца</h2>
+              <p class="quote-box" id="vin-quote-winter">«У&nbsp;меня Škoda Fabia II Monte Carlo 1.2&nbsp;TSI. Проверьте по&nbsp;VIN, подходят ли диски 6J×15, 5×100, ET43 с&nbsp;центральным отверстием 57,1&nbsp;мм. Подберите болты и&nbsp;примерьте передний диск до&nbsp;установки шин».</p>
               <div class="info-actions">
                 <div class="copy-wrap">
                   <button type="button" class="btn-outline copy-button" command="--copy" commandfor="vin-quote-winter">
@@ -2393,15 +2377,15 @@
         <!-- Band 4: Альтернативы (Fog) -->
         <section class="band-fog" aria-label="Альтернативные варианты для зимы R15">
           <div class="container">
-            <h2 class="alt-heading">Другие варианты для зимы R15</h2>
+            <h2 class="alt-heading">Другие варианты для&nbsp;зимы R15</h2>
             <div class="accordion">
               <details class="alt-item">
                 <summary>
                   <span>Другие шины</span>
-                  <span class="sum-meta">4 модели · 185/55 R15</span>
+                  <span class="sum-meta">4&nbsp;модели, 185/55&nbsp;R15</span>
                 </summary>
                 <div class="alt-body">
-                  <p class="alt-intro">Все варианты — 185/55 R15. Цены за четыре шины на 23 декабря 2026 года, отсортированы по возрастанию. Уточните остатки и доставку перед заказом. Индекс H — до 210&nbsp;км/ч (штатный для 105&nbsp;л.с.), T — до 190&nbsp;км/ч.</p>
+                  <p class="alt-intro">Все варианты&nbsp;— 185/55&nbsp;R15. Цены за&nbsp;четыре шины на&nbsp;23&nbsp;декабря 2026&nbsp;года, отсортированы по&nbsp;возрастанию. Уточните остатки и&nbsp;доставку перед заказом. Индекс H&nbsp;— до&nbsp;210&nbsp;км/ч (штатный для&nbsp;105&nbsp;л.с.), T&nbsp;— до&nbsp;190&nbsp;км/ч.</p>
                   <table class="alt-table">
                     <thead>
                       <tr>
@@ -2415,9 +2399,9 @@
                       <tr>
                         <td>
                           <a href="https://rostov-na-donu.shinservice.ru/catalog/hankook/winter/w616/185-55-R15/86T/?idx=809636" target="_blank" rel="noopener noreferrer">Hankook iZ2 W616 ↗</a>
-                          <span class="alt-note">Лимит скорости T (до 190&nbsp;км/ч вместо штатных 210&nbsp;км/ч) — проверьте допуск для 105&nbsp;л.с.</span>
+                          <span class="alt-note">Лимит скорости T (до&nbsp;190&nbsp;км/ч вместо штатных 210&nbsp;км/ч)&nbsp;— проверьте допуск для&nbsp;105&nbsp;л.с.</span>
                         </td>
-                        <td class="nums">86T XL</td>
+                        <td class="nums">86T&nbsp;XL</td>
                         <td>Шинсервис</td>
                         <td class="col-price">26 680&nbsp;руб.</td>
                       </tr>
@@ -2439,7 +2423,7 @@
                       </tr>
                       <tr>
                         <td>
-                          <a href="https://www.buywheel.ru/tire/item/75403/" target="_blank" rel="noopener noreferrer">Continental WinterContact TS 870 ↗</a>
+                          <a href="https://www.buywheel.ru/tire/item/75403/" target="_blank" rel="noopener noreferrer">Continental WinterContact TS&nbsp;870 ↗</a>
                         </td>
                         <td class="nums">86H</td>
                         <td>BuyWheel</td>
@@ -2452,8 +2436,8 @@
 
               <details class="alt-item">
                 <summary>
-                  <span>Кованые диски SLIK L15 под заказ</span>
-                  <span class="sum-meta">от 96 200&nbsp;руб.</span>
+                  <span>Кованые диски SLIK L15 под&nbsp;заказ</span>
+                  <span class="sum-meta">от&nbsp;96 200&nbsp;руб.</span>
                 </summary>
                 <div class="alt-body">
                   <div class="alt-product">
@@ -2461,10 +2445,10 @@
                     <div class="alt-product-body">
                       <h3>SLIK L15, L-5412</h3>
                       <p class="nums">6J×15, 5×100, ET43, DIA 57,1&nbsp;мм</p>
-                      <p class="alt-product-price">от 96 200&nbsp;руб.<span>за четыре диска</span></p>
-                      <p>Запросите у завода именно ET43 для Fabia Monte Carlo. До оплаты получите подтверждение размеров и цену с доставкой.</p>
+                      <p class="alt-product-price">от&nbsp;96 200&nbsp;руб.<span>за&nbsp;четыре диска</span></p>
+                      <p>Запросите у&nbsp;завода именно ET43 для&nbsp;Fabia Monte Carlo. До&nbsp;оплаты получите подтверждение размеров и&nbsp;цену с&nbsp;доставкой.</p>
                       <div class="alt-links">
-                        <a class="btn-outline" href="mailto:sale@slikcom.ru?subject=SLIK%20L15&amp;body=%D0%94%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A0%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D0%B9%D1%82%D0%B5%20%D1%87%D0%B5%D1%82%D1%8B%D1%80%D0%B5%20%D0%BA%D0%BE%D0%B2%D0%B0%D0%BD%D1%8B%D1%85%20SLIK%20L15%20%28L-5412%29%20%D0%B4%D0%BB%D1%8F%20%C5%A0koda%20Fabia%20II%205J%20Monte%20Carlo%201.2%20TSI.%20%D0%A0%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%206J%C3%9715%2C%205%C3%97100%2C%20ET43%2C%20DIA%2057%2C1%20%D0%BC%D0%BC.%20%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5%20%D1%81%D0%BE%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%BF%D0%BE%20VIN%2C%20%D0%BD%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D1%83%2C%20%D0%BA%D1%80%D0%B5%D0%BF%D1%91%D0%B6%20%D0%B8%20%D0%B7%D0%B0%D0%B7%D0%BE%D1%80%20%D0%B4%D0%BE%20%D1%81%D1%83%D0%BF%D0%BF%D0%BE%D1%80%D1%82%D0%BE%D0%B2.%20%D0%A3%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%20%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B8%20%D0%B2%20%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2-%D0%BD%D0%B0-%D0%94%D0%BE%D0%BD%D1%83.%20%D0%A6%D0%B2%D0%B5%D1%82%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BF%D0%BE%D1%87%D1%82%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%20%D1%87%D1%91%D1%80%D0%BD%D1%8B%D0%B9.">Написать на завод ↗</a>
+                        <a class="btn-outline" href="mailto:sale@slikcom.ru?subject=SLIK%20L15&amp;body=%D0%94%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A0%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D0%B9%D1%82%D0%B5%20%D1%87%D0%B5%D1%82%D1%8B%D1%80%D0%B5%20%D0%BA%D0%BE%D0%B2%D0%B0%D0%BD%D1%8B%D1%85%20SLIK%20L15%20%28L-5412%29%20%D0%B4%D0%BB%D1%8F%20%C5%A0koda%20Fabia%20II%205J%20Monte%20Carlo%201.2%20TSI.%20%D0%A0%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%206J%C3%9715%2C%205%C3%97100%2C%20ET43%2C%20DIA%2057%2C1%20%D0%BC%D0%BC.%20%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5%20%D1%81%D0%BE%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%BF%D0%BE%20VIN%2C%20%D0%BD%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D1%83%2C%20%D0%BA%D1%80%D0%B5%D0%BF%D1%91%D0%B6%20%D0%B8%20%D0%B7%D0%B0%D0%B7%D0%BE%D1%80%20%D0%B4%D0%BE%20%D1%81%D1%83%D0%BF%D0%BF%D0%BE%D1%80%D1%82%D0%BE%D0%B2.%20%D0%A3%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%20%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B8%20%D0%B2%20%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2-%D0%BD%D0%B0-%D0%94%D0%BE%D0%BD%D1%83.%20%D0%A6%D0%B2%D0%B5%D1%82%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BF%D0%BE%D1%87%D1%82%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%20%D1%87%D1%91%D1%80%D0%BD%D1%8B%D0%B9.">Написать на&nbsp;завод ↗</a>
                         <a href="https://slikcom.ru/catalog/l15/" target="_blank" rel="noopener noreferrer">Страница модели ↗</a>
                       </div>
                     </div>
@@ -2489,9 +2473,9 @@
                 <div class="module-head">
                   <h2>Шины, 4&nbsp;шт.</h2>
                   <div class="spec-line">
-                    <span class="spec-chip">205/45 R16</span>
-                    <span class="spec-chip">87W XL</span>
-                    <span class="spec-chip is-safe" id="s-warranty-chip">Гарантия от грыж 1&nbsp;год</span>
+                    <span class="spec-chip">205/45&nbsp;R16</span>
+                    <span class="spec-chip">87W&nbsp;XL</span>
+                    <span class="spec-chip is-safe" id="s-warranty-chip">Гарантия от&nbsp;грыж 1&nbsp;год</span>
                   </div>
                 </div>
                 <div class="tire-layout">
@@ -2506,10 +2490,10 @@
                         <span class="price-unit" id="s-card-tire-unit">4 × 8 250&nbsp;руб.</span>
                       </div>
                     </div>
-                    <p class="tire-proof">Торможение на сухом асфальте в тесте ADAC 2025 — 34,8&nbsp;м со 100&nbsp;км/ч (1-й результат из 18).</p>
-                    <p class="tire-meta" id="s-card-tire-desc">Шинсервис, ул.&nbsp;Доватора, 148. Защита от грыж и сквозных порезов 1&nbsp;год (ремонт или замена), до 31.12.2026.</p>
+                    <p class="tire-proof">Торможение на&nbsp;сухом асфальте в&nbsp;тесте ADAC&nbsp;2025&nbsp;— 34,8&nbsp;м со&nbsp;100&nbsp;км/ч (1-й результат из&nbsp;18).</p>
+                    <p class="tire-meta" id="s-card-tire-desc">Шинсервис, ул.&nbsp;Доватора, 148. Защита от&nbsp;грыж и&nbsp;сквозных порезов 1&nbsp;год (ремонт или замена), до&nbsp;31.12.2026.</p>
                     <div class="tire-actions">
-                      <a id="s-card-tire-link" href="https://rostov-na-donu.shinservice.ru/catalog/kumho/summer/ps71/205-45-R16/87W/?idx=838425" target="_blank" rel="noopener noreferrer">Карточка шин в Шинсервисе ↗</a>
+                      <a id="s-card-tire-link" href="https://rostov-na-donu.shinservice.ru/catalog/kumho/summer/ps71/205-45-R16/87W/?idx=838425" target="_blank" rel="noopener noreferrer">Карточка шин в&nbsp;Шинсервисе ↗</a>
                     </div>
                   </div>
                 </div>
@@ -2518,7 +2502,7 @@
               <!-- Диски -->
               <article class="module-card">
                 <div class="module-head">
-                  <h2>Литые диски Carwel, 4&nbsp;шт. — выберите 1 из 3</h2>
+                  <h2>Литые диски Carwel, 4&nbsp;шт.&nbsp;— выберите 1 из&nbsp;3</h2>
                   <div class="spec-line">
                     <span class="spec-chip">6,5J×16</span>
                     <span class="spec-chip">5×100</span>
@@ -2582,7 +2566,7 @@
                         <span class="radio-dot" aria-hidden="true"></span>
                         <span>Неро AB</span>
                       </span>
-                      <span class="rim-finish">Чёрный с полировкой</span>
+                      <span class="rim-finish">Чёрный с&nbsp;полировкой</span>
                       <span class="rim-price-row">
                         <strong>35 000&nbsp;руб.</strong>
                         <span class="delta-tag">+1 920&nbsp;руб.</span>
@@ -2599,18 +2583,18 @@
 
             <!-- Сводка Лето R16 -->
             <aside class="summary-card" aria-label="Выбранный комплект Лето R16">
-              <p class="summary-title">Выбранный комплект · Лето R16</p>
+              <p class="summary-title">Выбранный комплект&nbsp;— Лето R16</p>
 
               <div class="summary-lines">
                 <div class="summary-line">
                   <span class="item-name" id="s-sum-tire-name">Kumho Ecsta PS71</span>
                   <span class="item-price" id="s-sum-tire-price">33 000&nbsp;руб.</span>
-                  <span class="item-sub" id="s-sum-tire-sub">4 шины · 205/45 R16 87W XL · Шинсервис</span>
+                  <span class="item-sub" id="s-sum-tire-sub">4&nbsp;шины, 205/45&nbsp;R16 87W&nbsp;XL, Шинсервис</span>
                 </div>
                 <div class="summary-line">
                   <span class="item-name" id="s-sum-rim-name">Carwel Неро BK</span>
                   <span class="item-price" id="s-sum-rim-price">33 080&nbsp;руб.</span>
-                  <span class="item-sub">4 диска · 6,5J×16, 5×100, ET43, 57,1&nbsp;мм</span>
+                  <span class="item-sub">4&nbsp;диска, 6,5J×16, 5×100, ET43, 57,1&nbsp;мм</span>
                 </div>
               </div>
 
@@ -2618,11 +2602,12 @@
                 <span class="summary-total-label">Итого</span>
                 <span class="summary-total-value" id="s-sum-total">66 080&nbsp;руб.</span>
               </div>
-              <p class="summary-total-note">Без доставки, крепежа и работ</p>
+              <p class="summary-total-note">Без&nbsp;доставки, крепежа и&nbsp;работ</p>
 
               <div class="warranty-status" id="s-sum-warranty">
-                <strong>Защита от грыж 1&nbsp;год включена</strong>
-                <small>1 ремонт или замена шины · акция до 31.12.2026</small>
+                <strong>Защита от&nbsp;грыж 1&nbsp;год включена</strong>
+                <small>Шинсервис, комплект 4&nbsp;шин&nbsp;— акция до&nbsp;31.12.2026</small>
+                <a class="inline-jump" href="#warranty-summer">Условия гарантии ↓</a>
               </div>
 
               <div class="copy-wrap">
@@ -2637,15 +2622,15 @@
               <div class="summary-shops" id="s-sum-shops">
                 <p class="summary-shops-title">Где купить</p>
                 <div class="shop-item">
-                  <span class="shop-name">Шины — Шинсервис</span>
-                  <span class="shop-address">Ул.&nbsp;Доватора, 148. Гарантия 1&nbsp;год до 31.12.2026.</span>
+                  <span class="shop-name">Шины&nbsp;— Шинсервис</span>
+                  <span class="shop-address">Ул.&nbsp;Доватора, 148. Гарантия 1&nbsp;год до&nbsp;31.12.2026.</span>
                   <div class="shop-links">
                     <a class="shop-tel" href="tel:+78007007633">+7&nbsp;800&nbsp;700-76-33</a>
                     <a href="https://rostov-na-donu.shinservice.ru/catalog/kumho/summer/ps71/205-45-R16/87W/?idx=838425" target="_blank" rel="noopener noreferrer">Шины ↗</a>
                   </div>
                 </div>
                 <div class="shop-item">
-                  <span class="shop-name">Диски — «Мосавтошина»</span>
+                  <span class="shop-name">Диски&nbsp;— «Мосавтошина»</span>
                   <span class="shop-address">Пр.&nbsp;Королёва, 5/2. Уточните дату выдачи.</span>
                   <div class="shop-links">
                     <a class="shop-tel" href="tel:+78633332830">+7&nbsp;863&nbsp;333-28-30</a>
@@ -2656,6 +2641,7 @@
 
               <p class="et-note">
                 Перед оплатой уточните вылет диска: нужен <strong>ET43 (43&nbsp;мм)</strong>.
+                <a class="inline-jump" href="#vin-quote-summer">Текст для&nbsp;проверки по&nbsp;VIN ↓</a>
               </p>
             </aside>
           </div>
@@ -2665,11 +2651,11 @@
         <section class="band-paper" id="warranty-summer" aria-label="Защита от грыж и проверка по VIN для лета R16">
           <div class="container info-grid">
             <article class="paper-card">
-              <h2>Защита от грыж на 1&nbsp;год — условия в Шинсервисе</h2>
+              <h2>Защита от&nbsp;грыж на&nbsp;1&nbsp;год&nbsp;— условия в&nbsp;Шинсервисе</h2>
               <div class="warranty-list">
-                <p><strong>Как оформить:</strong> Шинсервис, ул.&nbsp;Доватора, 148. Купите четыре шины <a href="https://rostov-na-donu.shinservice.ru/catalog/kumho/summer/ps71/205-45-R16/87W/?idx=838425" target="_blank" rel="noopener noreferrer">Kumho Ecsta PS71 ↗</a> по 8 250&nbsp;руб. одним чеком. Возьмите заполненный сертификат, сохраните чеки и СТС или ПТС для обращения. Комплект с новыми Carwel у этого продавца не подтверждён.</p>
-                <p><strong>Что покрывает:</strong> один ремонт или одна замена на шину при механическом повреждении каркаса — грыжи (вздутия боковины) и сквозные порезы. Остаток протектора от 4&nbsp;мм, дата и серийный номер должны читаться.</p>
-                <p><strong>Важно для летних шин:</strong> год отсчитывается со дня покупки, включая зиму. Акция опубликована до <strong>31.12.2026</strong> — при покупке весной перепроверьте сроки. Исключения: езда на пониженном давлении и повреждения из-за неподходящего диска.</p>
+                <p><strong>Как оформить:</strong> Шинсервис, ул.&nbsp;Доватора, 148. Купите четыре шины <a href="https://rostov-na-donu.shinservice.ru/catalog/kumho/summer/ps71/205-45-R16/87W/?idx=838425" target="_blank" rel="noopener noreferrer">Kumho Ecsta PS71 ↗</a> по&nbsp;8 250&nbsp;руб. одним чеком. Возьмите заполненный сертификат, сохраните чеки и&nbsp;СТС или ПТС для&nbsp;обращения. Комплект с&nbsp;новыми Carwel у&nbsp;этого продавца не&nbsp;подтверждён.</p>
+                <p><strong>Что покрывает:</strong> один ремонт или одна замена на&nbsp;шину при&nbsp;механическом повреждении каркаса&nbsp;— грыжи (вздутия боковины) и&nbsp;сквозные порезы. Остаток протектора от&nbsp;4&nbsp;мм, дата и&nbsp;серийный номер должны читаться.</p>
+                <p><strong>Важно для&nbsp;летних шин:</strong> год отсчитывается со&nbsp;дня покупки, включая зиму. Акция опубликована до <strong>31.12.2026</strong> — при&nbsp;покупке весной перепроверьте сроки. Исключения: езда на&nbsp;пониженном давлении и&nbsp;повреждения из-за неподходящего диска.</p>
               </div>
               <div class="warranty-links">
                 <a href="https://www.shinservice.ru/info/guarantee/shinservice/" target="_blank" rel="noopener noreferrer">Условия программы Шинсервиса ↗</a>
@@ -2678,16 +2664,16 @@
               <details class="sub-disclosure">
                 <summary>Гарантии производителей: Hankook, Ikon, Gislaved</summary>
                 <div class="sub-body">
-                  <p><a href="https://hankook-warranty.ru/" target="_blank" rel="noopener noreferrer">Hankook ↗</a> — комплект от четырёх шин, регистрация за 30 дней. Действует для участвующих точек до 28 февраля 2027 года. Включены W616 и K135; участие конкретной покупки проверьте при оформлении.</p>
-                  <p><a href="https://ikontyres.ru/aktsii/rasshirennaya-garantiya" target="_blank" rel="noopener noreferrer">Ikon ↗</a> — годовая программа для Character Snow 2 включает вздутия. Подтвердите даты действия и активацию для своего чека.</p>
-                  <p><a href="https://gislaved-tire.ru/service/war-pas/" target="_blank" rel="noopener noreferrer">Gislaved ↗</a> — зарегистрируйте чек за 30 дней. Для Soft Frost 200 предусмотрена скидка при возврате по правилам производителя.</p>
+                  <p><a href="https://hankook-warranty.ru/" target="_blank" rel="noopener noreferrer">Hankook ↗</a> — комплект от&nbsp;четырёх шин, регистрация за&nbsp;30&nbsp;дней. Действует для&nbsp;участвующих точек до&nbsp;28&nbsp;февраля 2027&nbsp;года. Включены W616 и&nbsp;K135; участие конкретной покупки проверьте при&nbsp;оформлении.</p>
+                  <p><a href="https://ikontyres.ru/aktsii/rasshirennaya-garantiya" target="_blank" rel="noopener noreferrer">Ikon ↗</a> — годовая программа для&nbsp;Character Snow&nbsp;2 включает вздутия. Подтвердите даты действия и&nbsp;активацию для&nbsp;своего чека.</p>
+                  <p><a href="https://gislaved-tire.ru/service/war-pas/" target="_blank" rel="noopener noreferrer">Gislaved ↗</a> — зарегистрируйте чек за&nbsp;30&nbsp;дней. Для&nbsp;Soft Frost&nbsp;200 предусмотрена скидка при&nbsp;возврате по&nbsp;правилам производителя.</p>
                 </div>
               </details>
             </article>
 
             <article class="paper-card">
-              <h2>Проверка по VIN — текст для продавца</h2>
-              <p class="quote-box" id="vin-quote-summer">«У меня Škoda Fabia II Monte Carlo 1.2 TSI. Проверьте по VIN, подходят ли диски 6,5J×16, 5×100, ET43 с центральным отверстием 57,1&nbsp;мм. Подберите болты и примерьте передний диск до установки шин».</p>
+              <h2>Проверка по&nbsp;VIN&nbsp;— текст для&nbsp;продавца</h2>
+              <p class="quote-box" id="vin-quote-summer">«У&nbsp;меня Škoda Fabia II Monte Carlo 1.2&nbsp;TSI. Проверьте по&nbsp;VIN, подходят ли диски 6,5J×16, 5×100, ET43 с&nbsp;центральным отверстием 57,1&nbsp;мм. Подберите болты и&nbsp;примерьте передний диск до&nbsp;установки шин».</p>
               <div class="info-actions">
                 <div class="copy-wrap">
                   <button type="button" class="btn-outline copy-button" command="--copy" commandfor="vin-quote-summer">
@@ -2705,11 +2691,11 @@
         <!-- Band 4: Альтернативы (Fog) -->
         <section class="band-fog" aria-label="Альтернативные варианты для лета R16">
           <div class="container">
-            <h2 class="alt-heading">Другие варианты для лета R16</h2>
+            <h2 class="alt-heading">Другие варианты для&nbsp;лета R16</h2>
             <div class="accordion">
               <details class="alt-item">
                 <summary>
-                  <span>Другие шины — Maxxis Premitra HP6</span>
+                  <span>Другие шины&nbsp;— Maxxis Premitra HP6</span>
                   <span class="sum-meta">28 560&nbsp;руб.</span>
                 </summary>
                 <div class="alt-body">
@@ -2717,11 +2703,11 @@
                     <img src="data:image/webp;base64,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" alt="Шина Maxxis Premitra HP6" width="520" height="520">
                     <div class="alt-product-body">
                       <h3>Maxxis Premitra HP6</h3>
-                      <p class="nums">205/45 R16 87W XL · Шинсервис</p>
-                      <p class="alt-product-price">28 560&nbsp;руб.<span id="s-maxxis-delta">4 × 7 140&nbsp;руб. · на 4 440&nbsp;руб. дешевле Kumho</span></p>
-                      <p>Тоже участвуют в программе гарантии Шинсервис. Уточните условия при покупке.</p>
+                      <p class="nums">205/45&nbsp;R16 87W&nbsp;XL, Шинсервис</p>
+                      <p class="alt-product-price">28 560&nbsp;руб.<span id="s-maxxis-delta">4 × 7 140&nbsp;руб., на&nbsp;4 440&nbsp;руб. дешевле Kumho</span></p>
+                      <p>Тоже участвуют в&nbsp;программе гарантии Шинсервис. Уточните условия при&nbsp;покупке.</p>
                       <div class="alt-links">
-                        <a href="https://rostov-na-donu.shinservice.ru/catalog/maxxis/summer/hp-6_premitra/205-45-R16/87W/?idx=2066039" target="_blank" rel="noopener noreferrer">Карточка шин в Шинсервисе ↗</a>
+                        <a href="https://rostov-na-donu.shinservice.ru/catalog/maxxis/summer/hp-6_premitra/205-45-R16/87W/?idx=2066039" target="_blank" rel="noopener noreferrer">Карточка шин в&nbsp;Шинсервисе ↗</a>
                       </div>
                     </div>
                   </div>
@@ -2730,8 +2716,8 @@
 
               <details class="alt-item">
                 <summary>
-                  <span>Кованые диски SLIK CR12 под заказ</span>
-                  <span class="sum-meta">от 104 600&nbsp;руб.</span>
+                  <span>Кованые диски SLIK CR12 под&nbsp;заказ</span>
+                  <span class="sum-meta">от&nbsp;104 600&nbsp;руб.</span>
                 </summary>
                 <div class="alt-body">
                   <div class="alt-product">
@@ -2739,10 +2725,10 @@
                     <div class="alt-product-body">
                       <h3>SLIK CR12, L-283</h3>
                       <p class="nums">6,5J×16, 5×100, ET43, DIA 57,1&nbsp;мм</p>
-                      <p class="alt-product-price">от 104 600&nbsp;руб.<span>за четыре диска</span></p>
-                      <p>Запросите у завода именно ET43 для Fabia Monte Carlo. До оплаты получите подтверждение размеров и цену с доставкой.</p>
+                      <p class="alt-product-price">от&nbsp;104 600&nbsp;руб.<span>за&nbsp;четыре диска</span></p>
+                      <p>Запросите у&nbsp;завода именно ET43 для&nbsp;Fabia Monte Carlo. До&nbsp;оплаты получите подтверждение размеров и&nbsp;цену с&nbsp;доставкой.</p>
                       <div class="alt-links">
-                        <a class="btn-outline" href="mailto:sale@slikcom.ru?subject=SLIK%20CR12&amp;body=%D0%94%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A0%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D0%B9%D1%82%D0%B5%20%D1%87%D0%B5%D1%82%D1%8B%D1%80%D0%B5%20%D0%BA%D0%BE%D0%B2%D0%B0%D0%BD%D1%8B%D1%85%20SLIK%20CR12%20%28L-283%29%20%D0%B4%D0%BB%D1%8F%20%C5%A0koda%20Fabia%20II%205J%20Monte%20Carlo%201.2%20TSI.%20%D0%A0%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%206%2C5J%C3%9716%2C%205%C3%97100%2C%20ET43%2C%20DIA%2057%2C1%20%D0%BC%D0%BC.%20%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5%20%D1%81%D0%BE%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%BF%D0%BE%20VIN%2C%20%D0%BD%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D1%83%2C%20%D0%BA%D1%80%D0%B5%D0%BF%D1%91%D0%B6%20%D0%B8%20%D0%B7%D0%B0%D0%B7%D0%BE%D1%80%20%D0%B4%D0%BE%20%D1%81%D1%83%D0%BF%D0%BF%D0%BE%D1%80%D1%82%D0%BE%D0%B2.%20%D0%A3%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%20%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B8%20%D0%B2%20%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2-%D0%BD%D0%B0-%D0%94%D0%BE%D0%BD%D1%83.%20%D0%A6%D0%B2%D0%B5%D1%82%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BF%D0%BE%D1%87%D1%82%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%20%D1%87%D1%91%D1%80%D0%BD%D1%8B%D0%B9.">Написать на завод ↗</a>
+                        <a class="btn-outline" href="mailto:sale@slikcom.ru?subject=SLIK%20CR12&amp;body=%D0%94%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A0%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D0%B9%D1%82%D0%B5%20%D1%87%D0%B5%D1%82%D1%8B%D1%80%D0%B5%20%D0%BA%D0%BE%D0%B2%D0%B0%D0%BD%D1%8B%D1%85%20SLIK%20CR12%20%28L-283%29%20%D0%B4%D0%BB%D1%8F%20%C5%A0koda%20Fabia%20II%205J%20Monte%20Carlo%201.2%20TSI.%20%D0%A0%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%206%2C5J%C3%9716%2C%205%C3%97100%2C%20ET43%2C%20DIA%2057%2C1%20%D0%BC%D0%BC.%20%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C%D1%82%D0%B5%20%D1%81%D0%BE%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%BF%D0%BE%20VIN%2C%20%D0%BD%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D1%83%2C%20%D0%BA%D1%80%D0%B5%D0%BF%D1%91%D0%B6%20%D0%B8%20%D0%B7%D0%B0%D0%B7%D0%BE%D1%80%20%D0%B4%D0%BE%20%D1%81%D1%83%D0%BF%D0%BF%D0%BE%D1%80%D1%82%D0%BE%D0%B2.%20%D0%A3%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%20%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B8%20%D0%B2%20%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2-%D0%BD%D0%B0-%D0%94%D0%BE%D0%BD%D1%83.%20%D0%A6%D0%B2%D0%B5%D1%82%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BF%D0%BE%D1%87%D1%82%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%20%D1%87%D1%91%D1%80%D0%BD%D1%8B%D0%B9.">Написать на&nbsp;завод ↗</a>
                         <a href="https://slikcom.ru/catalog/cr12/" target="_blank" rel="noopener noreferrer">Страница модели ↗</a>
                       </div>
                     </div>
@@ -2760,13 +2746,13 @@
       <div class="panel-shell">
         <nav class="tests-nav-band" aria-label="Разделы тестов">
           <div class="container tests-nav">
-            <span class="tests-nav-label">Протоколы ADAC и наличие в Ростове:</span>
-            <a href="#tests-winter">Зима R15 · ADAC 2026 ↓</a>
-            <a href="#tests-summer">Лето R16 · ADAC 2025 ↓</a>
+            <span class="tests-nav-label">Протоколы ADAC и&nbsp;наличие в&nbsp;Ростове:</span>
+            <a href="#tests-winter">Зима R15, ADAC&nbsp;2026 ↓</a>
+            <a href="#tests-summer">Лето R16, ADAC&nbsp;2025 ↓</a>
           </div>
           <div class="container">
             <div class="scale-strip" aria-label="Немецкая шкала оценок ADAC">
-              <span class="scale-title">Немецкая шкала ADAC (обратная к российской: <strong>1 — отлично, сверху</strong>; <strong>5 — плохо, снизу</strong>):</span>
+              <span class="scale-title">Немецкая шкала ADAC (обратная к&nbsp;российской: <strong>1&nbsp;— отлично, сверху</strong>; <strong>5&nbsp;— плохо, снизу</strong>):</span>
               <span class="scale-pill is-good">0,6–1,5 отлично</span>
               <span class="scale-pill is-good">1,6–2,5 хорошо</span>
               <span class="scale-pill">2,6–3,5 удовлетв.</span>
@@ -2780,32 +2766,32 @@
         <section class="band-paper is-first" id="tests-winter" aria-label="Протокол ADAC 2026 и наличие зимних шин в Ростове">
           <div class="container">
             <div class="section-head">
-              <h2>Зима R15 · Kumho WinterCraft WP52+</h2>
+              <h2>Зима R15: Kumho WinterCraft WP52+</h2>
             </div>
-            <p class="section-sub">Протокол ADAC 2026 (185/65 R15) и наличие размера 185/55 R15 в Ростове-на-Дону.</p>
+            <p class="section-sub">Протокол ADAC&nbsp;2026 (185/65&nbsp;R15) и&nbsp;наличие размера 185/55&nbsp;R15 в&nbsp;Ростове-на-Дону.</p>
 
             <div class="kpi-grid">
               <div class="kpi-card">
                 <span class="kpi-value is-safe">43,8&nbsp;м</span>
-                <span class="kpi-label">Торможение на сухом (со 100&nbsp;км/ч)</span>
-                <span class="kpi-note">Кратчайший путь среди пяти моделей выборки ADAC 2026</span>
+                <span class="kpi-label">Торможение на&nbsp;сухом (со&nbsp;100&nbsp;км/ч)</span>
+                <span class="kpi-note">Кратчайший путь среди пяти моделей выборки ADAC&nbsp;2026</span>
               </div>
               <div class="kpi-card">
                 <span class="kpi-value">35,3&nbsp;м</span>
-                <span class="kpi-label">Торможение на мокром (с 80&nbsp;км/ч)</span>
-                <span class="kpi-note">Результат в протоколе ADAC 2026</span>
+                <span class="kpi-label">Торможение на&nbsp;мокром (с&nbsp;80&nbsp;км/ч)</span>
+                <span class="kpi-note">Результат в&nbsp;протоколе ADAC&nbsp;2026</span>
               </div>
               <div class="kpi-card">
-                <span class="kpi-value is-safe">86H XL</span>
-                <span class="kpi-label">До 210&nbsp;км/ч и 530&nbsp;кг на шину</span>
-                <span class="kpi-note">Штатный запас для 105&nbsp;л.с. · 6 шин в ВирбакАвто + защита от грыж 1&nbsp;год</span>
+                <span class="kpi-value is-safe">86H&nbsp;XL</span>
+                <span class="kpi-label">До&nbsp;210&nbsp;км/ч и&nbsp;530&nbsp;кг на&nbsp;шину</span>
+                <span class="kpi-note">Штатный запас для&nbsp;105&nbsp;л.с. (6&nbsp;шин в&nbsp;ВирбакАвто, защита от&nbsp;грыж 1&nbsp;год)</span>
               </div>
             </div>
 
             <div class="subhead-row">
-              <h3>Сравнение пяти моделей в тесте ADAC 2026</h3>
+              <h3>Сравнение пяти моделей в&nbsp;тесте ADAC&nbsp;2026</h3>
             </div>
-            <p class="subhead-caption">Зима 2026, размер 185/65 R15. Отранжировано по оценке ADAC от лучшей к худшей (сверху 1-е место и самый низкий балл). Меньше метров — короче тормозной путь.</p>
+            <p class="subhead-caption">Зима 2026, размер 185/65&nbsp;R15. Отранжировано по&nbsp;оценке ADAC от&nbsp;лучшей к&nbsp;худшей (сверху 1-е место и&nbsp;самый низкий балл). Меньше метров&nbsp;— короче тормозной путь.</p>
 
             <div class="table-wrap">
               <table class="data-table">
@@ -2859,52 +2845,52 @@
             </div>
 
             <div class="caveat-note">
-              <p><strong>Методика протокола.</strong> ADAC 2026 проведён в размере 185/65 R15 (на Fabia — 185/55 R15); общая оценка WP52+ — 3,9 («достаточно», оценка на сухом — 3,9; 12–13-е место из 16, с замечанием к коррекциям рулём при резком объезде на сухом покрытии).</p>
-              <p>Continental TS 870 (2,2 «хорошо») в выдаче ВирбакАвто отсутствует — доступен под заказ в BuyWheel за 87 360&nbsp;руб. (раздел «Другие шины» во вкладке «Зима R15»).</p>
+              <p><strong>Методика протокола.</strong> ADAC&nbsp;2026 проведён в&nbsp;размере 185/65&nbsp;R15 (на&nbsp;Fabia&nbsp;— 185/55&nbsp;R15); общая оценка WP52+&nbsp;— 3,9 («достаточно», оценка на&nbsp;сухом&nbsp;— 3,9; 12–13-е место из&nbsp;16, с&nbsp;замечанием к&nbsp;коррекциям рулём при&nbsp;резком объезде на&nbsp;сухом покрытии).</p>
+              <p>Continental TS&nbsp;870 (2,2 «хорошо») в&nbsp;выдаче ВирбакАвто отсутствует&nbsp;— доступен под&nbsp;заказ в&nbsp;BuyWheel за&nbsp;87 360&nbsp;руб. (раздел «Другие шины» во&nbsp;вкладке «Зима R15»).</p>
             </div>
 
             <div class="source-row">
-              <a href="https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/winterreifen/185-65-r15-2026/" target="_blank" rel="noopener noreferrer">Оригинал теста ADAC 2026 ↗</a>
+              <a href="https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/winterreifen/185-65-r15-2026/" target="_blank" rel="noopener noreferrer">Оригинал теста ADAC&nbsp;2026 ↗</a>
             </div>
 
             <div class="accordion">
               <details class="alt-item">
                 <summary>
-                  <span>Полный протокол ADAC 2026</span>
-                  <span class="sum-meta">16 моделей</span>
+                  <span>Полный протокол ADAC&nbsp;2026</span>
+                  <span class="sum-meta">16&nbsp;моделей</span>
                 </summary>
                 <div class="alt-body">
                   <div class="scale-strip in-accordion" aria-label="Немецкая шкала оценок ADAC">
-                    <span class="scale-title">Немецкая шкала ADAC (<strong>1 — отлично, сверху</strong>; <strong>5 — плохо, снизу</strong>):</span>
+                    <span class="scale-title">Немецкая шкала ADAC (<strong>1&nbsp;— отлично, сверху</strong>; <strong>5&nbsp;— плохо, снизу</strong>):</span>
                     <span class="scale-pill is-good">0,6–1,5 отлично</span>
                     <span class="scale-pill is-good">1,6–2,5 хорошо</span>
                     <span class="scale-pill">2,6–3,5 удовлетв.</span>
                     <span class="scale-pill">3,6–4,5 достаточно</span>
                     <span class="scale-pill is-fail">4,6–5,5 неудовл.</span>
                   </div>
-                  <p class="alt-intro">Отранжировано от лучшего к худшему: сверху 1-е место и самый низкий балл ADAC (при равной оценке выше модель с лучшим баллом безопасности). Общая оценка объединяет безопасность движения и экологические показатели; гарантия магазина в протокол не входит.</p>
+                  <p class="alt-intro">Отранжировано от&nbsp;лучшего к&nbsp;худшему: сверху 1-е место и&nbsp;самый низкий балл ADAC (при&nbsp;равной оценке выше модель с&nbsp;лучшим баллом безопасности). Общая оценка объединяет безопасность движения и&nbsp;экологические показатели; гарантия магазина в&nbsp;протокол не&nbsp;входит.</p>
                   <div class="table-wrap">
                     <table class="data-table">
                       <thead>
                         <tr>
                           <th class="rank-col">Место</th>
                           <th>Модель</th>
-                          <th class="num-col is-sorted">Оценка ADAC ↑<span class="th-hint">1 лучше · 5 хуже</span></th>
-                          <th class="num-col">Безопасность<span class="th-hint">1 лучше · 5 хуже</span></th>
+                          <th class="num-col is-sorted">Оценка ADAC ↑<span class="th-hint">1&nbsp;— лучше</span></th>
+                          <th class="num-col">Безопасность<span class="th-hint">1&nbsp;— лучше</span></th>
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td class="rank-col">1</td><td>Continental WinterContact TS 870</td><td class="num-col">2,2<span class="grade-sub is-good">хорошо</span></td><td class="num-col">2,0</td></tr>
-                        <tr><td class="rank-col">2</td><td>Michelin Alpin 7</td><td class="num-col">2,5<span class="grade-sub is-good">хорошо</span></td><td class="num-col">2,3</td></tr>
+                        <tr><td class="rank-col">1</td><td>Continental WinterContact TS&nbsp;870</td><td class="num-col">2,2<span class="grade-sub is-good">хорошо</span></td><td class="num-col">2,0</td></tr>
+                        <tr><td class="rank-col">2</td><td>Michelin Alpin&nbsp;7</td><td class="num-col">2,5<span class="grade-sub is-good">хорошо</span></td><td class="num-col">2,3</td></tr>
                         <tr><td class="rank-col">3–4</td><td>Hankook Winter i*cept RS3</td><td class="num-col">3,1<span class="grade-sub">удовлетв.</span></td><td class="num-col">2,9</td></tr>
                         <tr><td class="rank-col">3–4</td><td>Linglong Sport Master Winter</td><td class="num-col">3,1<span class="grade-sub">удовлетв.</span></td><td class="num-col">3,1</td></tr>
                         <tr><td class="rank-col">5</td><td>Optimo Winter Touring OW41</td><td class="num-col">3,2<span class="grade-sub">удовлетв.</span></td><td class="num-col">3,1</td></tr>
-                        <tr><td class="rank-col">6</td><td>Goodyear UltraGrip Performance 3</td><td class="num-col">3,3<span class="grade-sub">удовлетв.</span></td><td class="num-col">3,4</td></tr>
+                        <tr><td class="rank-col">6</td><td>Goodyear UltraGrip Performance&nbsp;3</td><td class="num-col">3,3<span class="grade-sub">удовлетв.</span></td><td class="num-col">3,4</td></tr>
                         <tr><td class="rank-col">7</td><td>GT Radial WinterPro2 Evo</td><td class="num-col">3,5<span class="grade-sub">удовлетв.</span></td><td class="num-col">3,5</td></tr>
-                        <tr><td class="rank-col">8–11</td><td>Bridgestone Blizzak LM 005</td><td class="num-col">3,8<span class="grade-sub">достаточно</span></td><td class="num-col">3,2</td></tr>
-                        <tr><td class="rank-col">8–11</td><td>Nokian Tyres Snowproof 2</td><td class="num-col">3,8<span class="grade-sub">достаточно</span></td><td class="num-col">3,8</td></tr>
+                        <tr><td class="rank-col">8–11</td><td>Bridgestone Blizzak LM&nbsp;005</td><td class="num-col">3,8<span class="grade-sub">достаточно</span></td><td class="num-col">3,2</td></tr>
+                        <tr><td class="rank-col">8–11</td><td>Nokian Tyres Snowproof&nbsp;2</td><td class="num-col">3,8<span class="grade-sub">достаточно</span></td><td class="num-col">3,8</td></tr>
                         <tr><td class="rank-col">8–11</td><td>Vredestein Wintrac</td><td class="num-col">3,8<span class="grade-sub">достаточно</span></td><td class="num-col">3,8</td></tr>
-                        <tr><td class="rank-col">8–11</td><td>Barum Polaris 6</td><td class="num-col">3,8<span class="grade-sub">достаточно</span></td><td class="num-col">3,8</td></tr>
+                        <tr><td class="rank-col">8–11</td><td>Barum Polaris&nbsp;6</td><td class="num-col">3,8<span class="grade-sub">достаточно</span></td><td class="num-col">3,8</td></tr>
                         <tr class="is-pick"><td class="rank-col">12–13</td><td>Kumho WinterCraft WP52+</td><td class="num-col">3,9<span class="grade-sub">достаточно</span></td><td class="num-col">3,9</td></tr>
                         <tr><td class="rank-col">12–13</td><td>Viking WinTech NewGen</td><td class="num-col">3,9<span class="grade-sub">достаточно</span></td><td class="num-col">3,9</td></tr>
                         <tr><td class="rank-col">14</td><td>Sunny Winter-max NW611</td><td class="num-col">4,8<span class="grade-sub is-fail">неудовл.</span></td><td class="num-col">4,8</td></tr>
@@ -2918,12 +2904,12 @@
 
               <details class="alt-item">
                 <summary>
-                  <span>Наличие 185/55 R15 в ВирбакАвто</span>
-                  <span class="sum-meta">6 моделей · ул.&nbsp;Доватора, 148</span>
+                  <span>Наличие 185/55&nbsp;R15 в&nbsp;ВирбакАвто</span>
+                  <span class="sum-meta">6&nbsp;моделей, ул.&nbsp;Доватора, 148</span>
                 </summary>
                 <div class="alt-body">
-                  <div class="delta-callout"><strong>Сравнение с Kumho WI51 (разница 2 360&nbsp;руб.).</strong> У WP52+ штатный запас скорости H (до 210&nbsp;км/ч — выше, чем T до 190&nbsp;км/ч у WI51) и опубликованный протокол ADAC 2026. Гарантия от грыж одинаковая (1&nbsp;год); прямого сравнительного теста этих двух шин в размере Fabia нет.</div>
-                  <p class="alt-intro">Порядок в таблице: соответствие штатному запасу скорости и нагрузки (86H — до 530&nbsp;кг и до 210&nbsp;км/ч), гарантия сети и цена. Чем выше лимит скорости, тем больше запас: H&nbsp;(210&nbsp;км/ч) выше T&nbsp;(190&nbsp;км/ч) и R&nbsp;(170&nbsp;км/ч). Все 6 моделей — в наличии от 4&nbsp;шт. на ул.&nbsp;Доватора, 148.</p>
+                  <div class="delta-callout"><strong>Сравнение с&nbsp;Kumho WI51 (разница 2 360&nbsp;руб.).</strong> У&nbsp;WP52+ штатный запас скорости H (до&nbsp;210&nbsp;км/ч&nbsp;— выше, чем T до&nbsp;190&nbsp;км/ч у&nbsp;WI51) и&nbsp;опубликованный протокол ADAC&nbsp;2026. Гарантия от&nbsp;грыж одинаковая (1&nbsp;год); прямого сравнительного теста этих двух шин в&nbsp;размере Fabia нет.</div>
+                  <p class="alt-intro">Порядок в&nbsp;таблице: соответствие штатному запасу скорости и&nbsp;нагрузки (86H&nbsp;— до&nbsp;530&nbsp;кг и&nbsp;до&nbsp;210&nbsp;км/ч), гарантия сети и&nbsp;цена. Чем выше лимит скорости, тем больше запас: H&nbsp;(210&nbsp;км/ч) выше T&nbsp;(190&nbsp;км/ч) и&nbsp;R&nbsp;(170&nbsp;км/ч). Все 6&nbsp;моделей&nbsp;— в&nbsp;наличии от&nbsp;4&nbsp;шт. на&nbsp;ул.&nbsp;Доватора, 148.</p>
                   <table class="shop-rank-table">
                     <thead>
                       <tr>
@@ -2938,58 +2924,58 @@
                     <tbody>
                       <tr class="is-pick">
                         <td><span class="rank-badge">1</span></td>
-                        <td><a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-kumho-1961427/" target="_blank" rel="noopener noreferrer">Kumho WinterCraft WP52+ ↗</a><small>86H XL · до 210&nbsp;км/ч, 530&nbsp;кг</small></td>
+                        <td><a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-kumho-1961427/" target="_blank" rel="noopener noreferrer">Kumho WinterCraft WP52+ ↗</a><small>86H&nbsp;XL (до&nbsp;210&nbsp;км/ч, 530&nbsp;кг)</small></td>
                         <td class="num-cell" data-label="4 шины">28 520<small>4 × 7 130</small></td>
                         <td data-label="Наличие">6&nbsp;шт.</td>
                         <td data-label="Гарантия"><a class="guarantee-yes" href="https://www.virbacavto.ru/action/rasshirennaya-garantiya-na-shiny-v-seti-virbacauto-/" target="_blank" rel="noopener noreferrer">1&nbsp;год</a></td>
-                        <td>Единственная шина с индексом H (до 210&nbsp;км/ч) — совпадает со штатным допуском для 105&nbsp;л.с. без ограничений. Короткое торможение, есть замечания к управляемости.</td>
+                        <td>Единственная шина с&nbsp;индексом H (до&nbsp;210&nbsp;км/ч)&nbsp;— совпадает со&nbsp;штатным допуском для&nbsp;105&nbsp;л.с. без&nbsp;ограничений. Короткое торможение, есть замечания к&nbsp;управляемости.</td>
                       </tr>
                       <tr>
                         <td><span class="rank-badge">2</span></td>
-                        <td><a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-kumho-1935834/" target="_blank" rel="noopener noreferrer">Kumho WinterCraft WI51 ↗</a><small>86T XL · до 190&nbsp;км/ч, 530&nbsp;кг</small></td>
+                        <td><a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-kumho-1935834/" target="_blank" rel="noopener noreferrer">Kumho WinterCraft WI51 ↗</a><small>86T&nbsp;XL (до&nbsp;190&nbsp;км/ч, 530&nbsp;кг)</small></td>
                         <td class="num-cell" data-label="4 шины">26 160<small>4 × 6 540</small></td>
                         <td data-label="Наличие">4&nbsp;шт.</td>
                         <td data-label="Гарантия"><a class="guarantee-yes" href="https://www.virbacavto.ru/action/rasshirennaya-garantiya-na-shiny-v-seti-virbacauto-/" target="_blank" rel="noopener noreferrer">1&nbsp;год</a></td>
-                        <td>На 2 360&nbsp;руб. дешевле с той же гарантией сети. Лимит скорости ниже штатного для 105&nbsp;л.с. (T — 190&nbsp;км/ч вместо 210&nbsp;км/ч) — уточните допуск.</td>
+                        <td>На&nbsp;2 360&nbsp;руб. дешевле с&nbsp;той же гарантией сети. Лимит скорости ниже штатного для&nbsp;105&nbsp;л.с. (T&nbsp;— 190&nbsp;км/ч вместо 210&nbsp;км/ч)&nbsp;— уточните допуск.</td>
                       </tr>
                       <tr>
                         <td><span class="rank-badge">3</span></td>
-                        <td><a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-maxxis-1926567/" target="_blank" rel="noopener noreferrer">Maxxis Premitra Ice SP3 ↗</a><small>82T · до 190&nbsp;км/ч, 475&nbsp;кг</small></td>
+                        <td><a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-maxxis-1926567/" target="_blank" rel="noopener noreferrer">Maxxis Premitra Ice SP3 ↗</a><small>82T (до&nbsp;190&nbsp;км/ч, 475&nbsp;кг)</small></td>
                         <td class="num-cell" data-label="4 шины">24 040<small>4 × 6 010</small></td>
-                        <td data-label="Наличие">4 и более</td>
+                        <td data-label="Наличие">4 и&nbsp;более</td>
                         <td data-label="Гарантия"><a class="guarantee-yes" href="https://www.virbacavto.ru/action/rasshirennaya-garantiya-na-shiny-v-seti-virbacauto-/" target="_blank" rel="noopener noreferrer">1&nbsp;год</a></td>
-                        <td>Самый дешёвый комплект (−4 480&nbsp;руб.). Лимит нагрузки и скорости ниже (475&nbsp;кг и 190&nbsp;км/ч) — проверьте, разрешён ли 82T для машины.</td>
+                        <td>Самый дешёвый комплект (−4 480&nbsp;руб.). Лимит нагрузки и&nbsp;скорости ниже (475&nbsp;кг и&nbsp;190&nbsp;км/ч)&nbsp;— проверьте, разрешён ли 82T для&nbsp;машины.</td>
                       </tr>
                       <tr>
                         <td><span class="rank-badge">4</span></td>
-                        <td><a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-hankook-1918045/" target="_blank" rel="noopener noreferrer">Hankook i*cept iZ2 W616 ↗</a><small>86T XL · до 190&nbsp;км/ч, 530&nbsp;кг</small></td>
+                        <td><a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-hankook-1918045/" target="_blank" rel="noopener noreferrer">Hankook i*cept iZ2 W616 ↗</a><small>86T&nbsp;XL (до&nbsp;190&nbsp;км/ч, 530&nbsp;кг)</small></td>
                         <td class="num-cell" data-label="4 шины">26 680<small>4 × 6 670</small></td>
-                        <td data-label="Наличие">4 и более</td>
+                        <td data-label="Наличие">4 и&nbsp;более</td>
                         <td data-label="Гарантия"><a class="guarantee-check" href="https://hankook-warranty.ru/" target="_blank" rel="noopener noreferrer">1&nbsp;год¹</a></td>
-                        <td>Вариант для частого льда. Лимит скорости ниже штатного (190&nbsp;км/ч); проверьте допуск T и участие точки в программе Hankook.</td>
+                        <td>Вариант для&nbsp;частого льда. Лимит скорости ниже штатного (190&nbsp;км/ч); проверьте допуск T и&nbsp;участие точки в&nbsp;программе Hankook.</td>
                       </tr>
                       <tr>
                         <td><span class="rank-badge">5</span></td>
-                        <td><a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-gislaved-1954560/" target="_blank" rel="noopener noreferrer">Gislaved Soft Frost 200 ↗</a><small>86T · до 190&nbsp;км/ч, 530&nbsp;кг</small></td>
+                        <td><a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-gislaved-1954560/" target="_blank" rel="noopener noreferrer">Gislaved Soft Frost&nbsp;200 ↗</a><small>86T (до&nbsp;190&nbsp;км/ч, 530&nbsp;кг)</small></td>
                         <td class="num-cell" data-label="4 шины">28 680<small>4 × 7 170</small></td>
                         <td data-label="Наличие">6&nbsp;шт.</td>
                         <td data-label="Гарантия"><a class="guarantee-check" href="https://gislaved-tire.ru/service/war-pas/" target="_blank" rel="noopener noreferrer">Уточнить²</a></td>
-                        <td>На 160&nbsp;руб. дороже WP52+, лимит скорости ниже (190&nbsp;км/ч). По программе возможна скидка на новую шину.</td>
+                        <td>На&nbsp;160&nbsp;руб. дороже WP52+, лимит скорости ниже (190&nbsp;км/ч). По&nbsp;программе возможна скидка на&nbsp;новую шину.</td>
                       </tr>
                       <tr>
                         <td><span class="rank-badge">6</span></td>
-                        <td><a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-ikon-tyres-1949287/" target="_blank" rel="noopener noreferrer">Ikon Character Snow <span class="nowrap">2 ↗</span></a><small>86R XL · до 170&nbsp;км/ч, 530&nbsp;кг</small></td>
+                        <td><a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-ikon-tyres-1949287/" target="_blank" rel="noopener noreferrer">Ikon Character Snow <span class="nowrap">2 ↗</span></a><small>86R&nbsp;XL (до&nbsp;170&nbsp;км/ч, 530&nbsp;кг)</small></td>
                         <td class="num-cell" data-label="4 шины">29 520<small>4 × 7 380</small></td>
-                        <td data-label="Наличие">4 и более</td>
+                        <td data-label="Наличие">4 и&nbsp;более</td>
                         <td data-label="Гарантия"><a class="guarantee-check" href="https://ikontyres.ru/aktsii/rasshirennaya-garantiya" target="_blank" rel="noopener noreferrer">1&nbsp;год¹</a></td>
-                        <td>Самый дорогой комплект в выборке и самый низкий предел скорости (R — до 170&nbsp;км/ч), нужна проверка допуска.</td>
+                        <td>Самый дорогой комплект в&nbsp;выборке и&nbsp;самый низкий предел скорости (R&nbsp;— до&nbsp;170&nbsp;км/ч), нужна проверка допуска.</td>
                       </tr>
                     </tbody>
                   </table>
                   <div class="footnotes">
-                    <p><strong>Как читать индекс (86H, 86T, 82T, 86R).</strong> Цифра — максимальная нагрузка на одну шину (86 — до 530&nbsp;кг, 82 — до 475&nbsp;кг). Буква — предел скорости: <strong>H (до 210&nbsp;км/ч) выше, чем T (до 190&nbsp;км/ч) и R (до 170&nbsp;км/ч)</strong>. Каталог Škoda для Fabia 105&nbsp;л.с. указывает индекс H (82H или 85H), для 86&nbsp;л.с. — 82T; более низкий зимний индекс сверяйте по VIN и руководству машины. Сам по себе высокий индекс не доказывает стойкость к ямам (<a href="https://www.skoda-auto.de/_doc/a834fde7-2650-4919-9bd5-0665abb80d02#page=94" target="_blank" rel="noopener noreferrer">Škoda, стр.&nbsp;94 ↗</a>).</p>
-                    <p>¹ Программа производителя. До оплаты проверьте участие магазина и регистрацию чека. ² Gislaved обещает скидку до 100% при возврате в течение года. Покрытие конкретной грыжи подтвердите до заказа.</p>
-                    <p><a href="https://www.virbacavto.ru/catalog/shiny_legkovye/zimnie/185-55-15/" target="_blank" rel="noopener noreferrer">Каталог ВирбакАвто (зима 185/55 R15) ↗</a></p>
+                    <p><strong>Как читать индекс (86H, 86T, 82T, 86R).</strong> Цифра&nbsp;— максимальная нагрузка на&nbsp;одну шину (86&nbsp;— до&nbsp;530&nbsp;кг, 82&nbsp;— до&nbsp;475&nbsp;кг). Буква&nbsp;— предел скорости: <strong>H (до&nbsp;210&nbsp;км/ч) выше, чем T (до&nbsp;190&nbsp;км/ч) и&nbsp;R (до&nbsp;170&nbsp;км/ч)</strong>. Каталог Škoda для&nbsp;Fabia 105&nbsp;л.с. указывает индекс H (82H или 85H), для&nbsp;86&nbsp;л.с.&nbsp;— 82T; более низкий зимний индекс сверяйте по&nbsp;VIN и&nbsp;руководству машины. Сам по&nbsp;себе высокий индекс не&nbsp;доказывает стойкость к&nbsp;ямам (<a href="https://www.skoda-auto.de/_doc/a834fde7-2650-4919-9bd5-0665abb80d02#page=94" target="_blank" rel="noopener noreferrer">Škoda, стр.&nbsp;94 ↗</a>).</p>
+                    <p>¹ Программа производителя. До&nbsp;оплаты проверьте участие магазина и&nbsp;регистрацию чека. ² Gislaved обещает скидку до&nbsp;100% при&nbsp;возврате в&nbsp;течение года. Покрытие конкретной грыжи подтвердите до&nbsp;заказа.</p>
+                    <p><a href="https://www.virbacavto.ru/catalog/shiny_legkovye/zimnie/185-55-15/" target="_blank" rel="noopener noreferrer">Каталог ВирбакАвто (зима 185/55&nbsp;R15) ↗</a></p>
                   </div>
                 </div>
               </details>
@@ -3001,32 +2987,32 @@
         <section class="band-paper" id="tests-summer" aria-label="Протокол ADAC 2025 и наличие летних шин в Ростове">
           <div class="container">
             <div class="section-head">
-              <h2>Лето R16 · Kumho Ecsta PS71</h2>
+              <h2>Лето R16: Kumho Ecsta PS71</h2>
             </div>
-            <p class="section-sub">Протокол ADAC 2025 (225/40 R18) и наличие размера 205/45 R16 в Ростове-на-Дону.</p>
+            <p class="section-sub">Протокол ADAC&nbsp;2025 (225/40&nbsp;R18) и&nbsp;наличие размера 205/45&nbsp;R16 в&nbsp;Ростове-на-Дону.</p>
 
             <div class="kpi-grid">
               <div class="kpi-card">
                 <span class="kpi-value is-safe">34,8&nbsp;м</span>
-                <span class="kpi-label">Торможение на сухом (со 100&nbsp;км/ч)</span>
-                <span class="kpi-note">1-й результат среди 18 шин в ADAC 2025</span>
+                <span class="kpi-label">Торможение на&nbsp;сухом (со&nbsp;100&nbsp;км/ч)</span>
+                <span class="kpi-note">1-й результат среди 18&nbsp;шин в&nbsp;ADAC&nbsp;2025</span>
               </div>
               <div class="kpi-card">
                 <span class="kpi-value">30,2&nbsp;м</span>
-                <span class="kpi-label">Торможение на мокром (с 80&nbsp;км/ч)</span>
-                <span class="kpi-note">Результат в протоколе ADAC 2025</span>
+                <span class="kpi-label">Торможение на&nbsp;мокром (с&nbsp;80&nbsp;км/ч)</span>
+                <span class="kpi-note">Результат в&nbsp;протоколе ADAC&nbsp;2025</span>
               </div>
               <div class="kpi-card">
                 <span class="kpi-value is-safe">1&nbsp;год</span>
-                <span class="kpi-label">Защита от грыж и порезов</span>
+                <span class="kpi-label">Защита от&nbsp;грыж и&nbsp;порезов</span>
                 <span class="kpi-note">Шинсервис, ул.&nbsp;Доватора, 148 (33 000&nbsp;руб.)</span>
               </div>
             </div>
 
             <div class="subhead-row">
-              <h3>Сравнение пяти моделей в тесте ADAC 2025</h3>
+              <h3>Сравнение пяти моделей в&nbsp;тесте ADAC&nbsp;2025</h3>
             </div>
-            <p class="subhead-caption">Лето 2025, размер 225/40 R18. Отранжировано по оценке ADAC от лучшей к худшей (сверху 1-е место и самый низкий балл). Меньше метров — короче тормозной путь.</p>
+            <p class="subhead-caption">Лето 2025, размер 225/40&nbsp;R18. Отранжировано по&nbsp;оценке ADAC от&nbsp;лучшей к&nbsp;худшей (сверху 1-е место и&nbsp;самый низкий балл). Меньше метров&nbsp;— короче тормозной путь.</p>
 
             <div class="table-wrap">
               <table class="data-table">
@@ -3080,45 +3066,45 @@
             </div>
 
             <div class="caveat-note">
-              <p><strong>Методика протокола.</strong> ADAC 2025 проведён в размере 225/40 R18 (на Fabia — 205/45 R16); общая оценка PS71 — 2,9 («удовлетворительно», оценка на сухом — 2,9; 12–13-е место из 18, с замечанием к реакциям на руль при нагреве).</p>
-              <p>Для Hankook Ventus Prime4 опубликован отдельный <a href="https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/205-55-r16/hankook-ventus-prime4-id-4698/" target="_blank" rel="noopener noreferrer">тест ADAC 2023 (205/55 R16) ↗</a>: 2,4 на сухой и мокрой дороге.</p>
+              <p><strong>Методика протокола.</strong> ADAC&nbsp;2025 проведён в&nbsp;размере 225/40&nbsp;R18 (на&nbsp;Fabia&nbsp;— 205/45&nbsp;R16); общая оценка PS71&nbsp;— 2,9 («удовлетворительно», оценка на&nbsp;сухом&nbsp;— 2,9; 12–13-е место из&nbsp;18, с&nbsp;замечанием к&nbsp;реакциям на&nbsp;руль при&nbsp;нагреве).</p>
+              <p>Для&nbsp;Hankook Ventus Prime4 опубликован отдельный <a href="https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/205-55-r16/hankook-ventus-prime4-id-4698/" target="_blank" rel="noopener noreferrer">тест ADAC&nbsp;2023 (205/55&nbsp;R16) ↗</a>: 2,4 на&nbsp;сухой и&nbsp;мокрой дороге.</p>
             </div>
 
             <div class="source-row">
-              <a href="https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/225-40-r18/" target="_blank" rel="noopener noreferrer">Оригинал теста ADAC 2025 ↗</a>
+              <a href="https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/225-40-r18/" target="_blank" rel="noopener noreferrer">Оригинал теста ADAC&nbsp;2025 ↗</a>
             </div>
 
             <div class="accordion">
               <details class="alt-item">
                 <summary>
-                  <span>Полный протокол ADAC 2025</span>
-                  <span class="sum-meta">18 моделей</span>
+                  <span>Полный протокол ADAC&nbsp;2025</span>
+                  <span class="sum-meta">18&nbsp;моделей</span>
                 </summary>
                 <div class="alt-body">
                   <div class="scale-strip in-accordion" aria-label="Немецкая шкала оценок ADAC">
-                    <span class="scale-title">Немецкая шкала ADAC (<strong>1 — отлично, сверху</strong>; <strong>5 — плохо, снизу</strong>):</span>
+                    <span class="scale-title">Немецкая шкала ADAC (<strong>1&nbsp;— отлично, сверху</strong>; <strong>5&nbsp;— плохо, снизу</strong>):</span>
                     <span class="scale-pill is-good">0,6–1,5 отлично</span>
                     <span class="scale-pill is-good">1,6–2,5 хорошо</span>
                     <span class="scale-pill">2,6–3,5 удовлетв.</span>
                     <span class="scale-pill">3,6–4,5 достаточно</span>
                     <span class="scale-pill is-fail">4,6–5,5 неудовл.</span>
                   </div>
-                  <p class="alt-intro">Отранжировано от лучшего к худшему: сверху 1-е место и самый низкий балл ADAC (при равной оценке выше модель с лучшим баллом безопасности). Общая оценка объединяет безопасность движения и экологические показатели; гарантия магазина в протокол не входит.</p>
+                  <p class="alt-intro">Отранжировано от&nbsp;лучшего к&nbsp;худшему: сверху 1-е место и&nbsp;самый низкий балл ADAC (при&nbsp;равной оценке выше модель с&nbsp;лучшим баллом безопасности). Общая оценка объединяет безопасность движения и&nbsp;экологические показатели; гарантия магазина в&nbsp;протокол не&nbsp;входит.</p>
                   <div class="table-wrap">
                     <table class="data-table">
                       <thead>
                         <tr>
                           <th class="rank-col">Место</th>
                           <th>Модель</th>
-                          <th class="num-col is-sorted">Оценка ADAC ↑<span class="th-hint">1 лучше · 5 хуже</span></th>
-                          <th class="num-col">Безопасность<span class="th-hint">1 лучше · 5 хуже</span></th>
+                          <th class="num-col is-sorted">Оценка ADAC ↑<span class="th-hint">1&nbsp;— лучше</span></th>
+                          <th class="num-col">Безопасность<span class="th-hint">1&nbsp;— лучше</span></th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr><td class="rank-col">1</td><td>Continental SportContact7</td><td class="num-col">1,8<span class="grade-sub is-good">хорошо</span></td><td class="num-col">1,5</td></tr>
                         <tr><td class="rank-col">2–4</td><td>Bridgestone Potenza Sport</td><td class="num-col">1,9<span class="grade-sub is-good">хорошо</span></td><td class="num-col">1,5</td></tr>
-                        <tr><td class="rank-col">2–4</td><td>Goodyear Eagle F1 Asymmetric 6</td><td class="num-col">1,9<span class="grade-sub is-good">хорошо</span></td><td class="num-col">1,8</td></tr>
-                        <tr><td class="rank-col">2–4</td><td>Michelin Pilot Sport 5</td><td class="num-col">1,9<span class="grade-sub is-good">хорошо</span></td><td class="num-col">1,9</td></tr>
+                        <tr><td class="rank-col">2–4</td><td>Goodyear Eagle F1 Asymmetric&nbsp;6</td><td class="num-col">1,9<span class="grade-sub is-good">хорошо</span></td><td class="num-col">1,8</td></tr>
+                        <tr><td class="rank-col">2–4</td><td>Michelin Pilot&nbsp;Sport&nbsp;5</td><td class="num-col">1,9<span class="grade-sub is-good">хорошо</span></td><td class="num-col">1,9</td></tr>
                         <tr><td class="rank-col">5</td><td>Vredestein Ultrac Pro</td><td class="num-col">2,2<span class="grade-sub is-good">хорошо</span></td><td class="num-col">2,0</td></tr>
                         <tr><td class="rank-col">6</td><td>Yokohama Advan Sport V107</td><td class="num-col">2,3<span class="grade-sub is-good">хорошо</span></td><td class="num-col">1,9</td></tr>
                         <tr><td class="rank-col">7–11</td><td>Firestone Firehawk Sport</td><td class="num-col">2,4<span class="grade-sub is-good">хорошо</span></td><td class="num-col">2,0</td></tr>
@@ -3128,7 +3114,7 @@
                         <tr><td class="rank-col">7–11</td><td>Nexen N Fera Sport</td><td class="num-col">2,4<span class="grade-sub is-good">хорошо</span></td><td class="num-col">2,4</td></tr>
                         <tr class="is-pick"><td class="rank-col">12–13</td><td>Kumho Ecsta PS71</td><td class="num-col">2,9<span class="grade-sub">удовлетв.</span></td><td class="num-col">2,9</td></tr>
                         <tr><td class="rank-col">12–13</td><td>Ceat SportDrive</td><td class="num-col">2,9<span class="grade-sub">удовлетв.</span></td><td class="num-col">3,0</td></tr>
-                        <tr><td class="rank-col">14</td><td>Nokian Tyres <span class="nowrap">Powerproof 1</span></td><td class="num-col">3,1<span class="grade-sub">удовлетв.</span></td><td class="num-col">3,3</td></tr>
+                        <tr><td class="rank-col">14</td><td>Nokian Tyres <span class="nowrap">Powerproof&nbsp;1</span></td><td class="num-col">3,1<span class="grade-sub">удовлетв.</span></td><td class="num-col">3,3</td></tr>
                         <tr><td class="rank-col">15</td><td>Giti GitiSport S2</td><td class="num-col">3,2<span class="grade-sub">удовлетв.</span></td><td class="num-col">3,1</td></tr>
                         <tr><td class="rank-col">16–17</td><td>Norauto Prevensys 4</td><td class="num-col">3,9<span class="grade-sub">достаточно</span></td><td class="num-col">3,9</td></tr>
                         <tr><td class="rank-col">16–17</td><td>Syron Tires Premium Performance</td><td class="num-col">3,9<span class="grade-sub">достаточно</span></td><td class="num-col">3,9</td></tr>
@@ -3141,11 +3127,11 @@
 
               <details class="alt-item">
                 <summary>
-                  <span>Наличие 205/45 R16 в ВирбакАвто</span>
+                  <span>Наличие 205/45&nbsp;R16 в&nbsp;ВирбакАвто</span>
                   <span class="sum-meta">ул.&nbsp;Доватора, 148</span>
                 </summary>
                 <div class="alt-body">
-                  <div class="delta-callout"><strong>На Доватора, 148 в ВирбакАвто нет полного комплекта из четырёх летних шин 205/45 R16.</strong> Комплект из четырёх Kumho Ecsta PS71 с годовой защитой от грыж доступен в Шинсервисе (33 000&nbsp;руб.). В таблице ниже приведены остатки в ВирбакАвто и расчётная цена за 4 шины.</div>
+                  <div class="delta-callout"><strong>На&nbsp;Доватора, 148 в&nbsp;ВирбакАвто нет полного комплекта из&nbsp;четырёх летних шин 205/45&nbsp;R16.</strong> Комплект из&nbsp;четырёх Kumho Ecsta PS71 с&nbsp;годовой защитой от&nbsp;грыж доступен в&nbsp;Шинсервисе (33 000&nbsp;руб.). В&nbsp;таблице ниже приведены остатки в&nbsp;ВирбакАвто и&nbsp;расчётная цена за&nbsp;4&nbsp;шины.</div>
                   <table class="shop-rank-table">
                     <thead>
                       <tr>
@@ -3160,34 +3146,34 @@
                     <tbody>
                       <tr class="is-pick">
                         <td><span class="rank-badge">1</span></td>
-                        <td><a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-kumho-1884000/" target="_blank" rel="noopener noreferrer">Kumho Ecsta PS71 ↗</a><small>87W XL · до 270&nbsp;км/ч, 545&nbsp;кг</small></td>
-                        <td class="num-cell" data-label="4 шины">По запросу</td>
+                        <td><a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-kumho-1884000/" target="_blank" rel="noopener noreferrer">Kumho Ecsta PS71 ↗</a><small>87W&nbsp;XL (до&nbsp;270&nbsp;км/ч, 545&nbsp;кг)</small></td>
+                        <td class="num-cell" data-label="4 шины">По&nbsp;запросу</td>
                         <td data-label="Наличие">Нет</td>
-                        <td data-label="Гарантия"><a class="guarantee-check" href="https://www.virbacavto.ru/action/rasshirennaya-garantiya-na-shiny-v-seti-virbacauto-/" target="_blank" rel="noopener noreferrer">1&nbsp;год³ при комплекте</a></td>
-                        <td>Запросить поставку четырёх шин. Подтвердить цену и сертификат на дату покупки.</td>
+                        <td data-label="Гарантия"><a class="guarantee-check" href="https://www.virbacavto.ru/action/rasshirennaya-garantiya-na-shiny-v-seti-virbacauto-/" target="_blank" rel="noopener noreferrer">1&nbsp;год³ при&nbsp;комплекте</a></td>
+                        <td>Запросить поставку четырёх шин. Подтвердить цену и&nbsp;сертификат на&nbsp;дату покупки.</td>
                       </tr>
                       <tr>
                         <td><span class="rank-badge">2</span></td>
-                        <td><a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-hankook-1953054/" target="_blank" rel="noopener noreferrer">Hankook Ventus Prime4 K135 ↗</a><small>87W XL · до 270&nbsp;км/ч, 545&nbsp;кг</small></td>
+                        <td><a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-hankook-1953054/" target="_blank" rel="noopener noreferrer">Hankook Ventus Prime4 K135 ↗</a><small>87W&nbsp;XL (до&nbsp;270&nbsp;км/ч, 545&nbsp;кг)</small></td>
                         <td class="num-cell" data-label="4 шины">32 880<small>4 × 8 220</small></td>
                         <td data-label="Наличие">3&nbsp;шт.</td>
                         <td data-label="Гарантия"><a class="guarantee-check" href="https://hankook-warranty.ru/" target="_blank" rel="noopener noreferrer">1&nbsp;год¹</a></td>
-                        <td>Ближе всего к полному комплекту. Уточнить, привезут ли четвёртую шину.</td>
+                        <td>Ближе всего к&nbsp;полному комплекту. Уточнить, привезут ли четвёртую шину.</td>
                       </tr>
                       <tr>
                         <td><span class="rank-badge">3</span></td>
-                        <td><a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-delinte-1943054/" target="_blank" rel="noopener noreferrer">Delinte DS2 ↗</a><small>87W XL · до 270&nbsp;км/ч, 545&nbsp;кг</small></td>
+                        <td><a href="https://www.virbacavto.ru/catalog/goods/shiny_legkovye-delinte-1943054/" target="_blank" rel="noopener noreferrer">Delinte DS2 ↗</a><small>87W&nbsp;XL (до&nbsp;270&nbsp;км/ч, 545&nbsp;кг)</small></td>
                         <td class="num-cell" data-label="4 шины">20 040<small>4 × 5 010</small></td>
                         <td data-label="Наличие">1&nbsp;шт.</td>
-                        <td data-label="Гарантия"><a class="guarantee-check" href="https://www.virbacavto.ru/action/rasshirennaya-garantiya-na-shiny-v-seti-virbacauto-/" target="_blank" rel="noopener noreferrer">1&nbsp;год³ при комплекте</a></td>
-                        <td>Дешевле остальных с указанной ценой. Сопоставимого протокола ADAC в подборке нет.</td>
+                        <td data-label="Гарантия"><a class="guarantee-check" href="https://www.virbacavto.ru/action/rasshirennaya-garantiya-na-shiny-v-seti-virbacauto-/" target="_blank" rel="noopener noreferrer">1&nbsp;год³ при&nbsp;комплекте</a></td>
+                        <td>Дешевле остальных с&nbsp;указанной ценой. Сопоставимого протокола ADAC в&nbsp;подборке нет.</td>
                       </tr>
                     </tbody>
                   </table>
                   <div class="footnotes">
-                    <p>¹ Программа производителя Hankook — действует при покупке комплекта в магазине-участнике.</p>
-                    <p>³ Для Kumho и Delinte год защиты от грыж действует только при покупке комплекта из четырёх шин в период акции. На дату проверки такого комплекта в ВирбакАвто нет.</p>
-                    <p><a href="https://www.virbacavto.ru/catalog/shiny_legkovye/letnie/205-45-16/" target="_blank" rel="noopener noreferrer">Каталог ВирбакАвто (лето 205/45 R16) ↗</a></p>
+                    <p>¹ Программа производителя Hankook&nbsp;— действует при&nbsp;покупке комплекта в&nbsp;магазине-участнике.</p>
+                    <p>³ Для&nbsp;Kumho и&nbsp;Delinte год защиты от&nbsp;грыж действует только при&nbsp;покупке комплекта из&nbsp;четырёх шин в&nbsp;период акции. На&nbsp;дату проверки такого комплекта в&nbsp;ВирбакАвто нет.</p>
+                    <p><a href="https://www.virbacavto.ru/catalog/shiny_legkovye/letnie/205-45-16/" target="_blank" rel="noopener noreferrer">Каталог ВирбакАвто (лето 205/45&nbsp;R16) ↗</a></p>
                   </div>
                 </div>
               </details>
@@ -3202,10 +3188,10 @@
     <div class="container footer-grid">
       <div>
         <p class="footer-brand">Škoda Fabia II (5J) Monte Carlo</p>
-        <p class="footer-muted">Ростов-на-Дону, цены на 23 декабря 2026 года без доставки, крепежа и работ. Наличие по карточкам магазинов для выдачи на ул.&nbsp;Доватора, 148 и пр.&nbsp;Королёва, 5/2 уточняйте по телефону. Протоколы торможения — ADAC 2025 и 2026. Фотографии из официальных каталогов Kumho, Carwel, Maxxis и SLIK; оттенок и внешний вид крепежа могут отличаться.</p>
+        <p class="footer-muted">Ростов-на-Дону, цены на&nbsp;23&nbsp;декабря 2026&nbsp;года без&nbsp;доставки, крепежа и&nbsp;работ. Наличие по&nbsp;карточкам магазинов для&nbsp;выдачи на&nbsp;ул.&nbsp;Доватора, 148 и&nbsp;пр.&nbsp;Королёва, 5/2 уточняйте по&nbsp;телефону. Протоколы торможения&nbsp;— ADAC&nbsp;2025 и&nbsp;2026. Фотографии из&nbsp;официальных каталогов Kumho, Carwel, Maxxis и&nbsp;SLIK; оттенок и&nbsp;внешний вид крепежа могут отличаться.</p>
       </div>
       <div>
-        <h3>Магазины в Ростове-на-Дону</h3>
+        <h3>Магазины в&nbsp;Ростове-на-Дону</h3>
         <ul class="footer-list">
           <li>
             <strong>Шинсервис</strong> — ул.&nbsp;Доватора, 148<br>
@@ -3224,8 +3210,8 @@
       <div>
         <h3>Штатные размеры</h3>
         <ul class="footer-list footer-muted">
-          <li class="nums">Зима: 185/55 R15 · 6J×15, 5×100, ET43, 57,1&nbsp;мм</li>
-          <li class="nums">Лето: 205/45 R16 · 6,5J×16, 5×100, ET43, 57,1&nbsp;мм</li>
+          <li class="nums">Зима: 185/55&nbsp;R15, диски 6J×15, 5×100, ET43, 57,1&nbsp;мм</li>
+          <li class="nums">Лето: 205/45&nbsp;R16, диски 6,5J×16, 5×100, ET43, 57,1&nbsp;мм</li>
           <li><a href="https://www.skoda-auto.de/_doc/a834fde7-2650-4919-9bd5-0665abb80d02#page=94" target="_blank" rel="noopener noreferrer">Каталог Škoda, стр.&nbsp;94 ↗</a></li>
         </ul>
       </div>
@@ -3276,7 +3262,7 @@
         rimSpec: "6J×15, 5×100, ET43, DIA 57,1 мм",
         rimShop: {
           name: "«Мосавтошина»",
-          address: "Пр. Королёва, 5/2",
+          address: "Пр. Королёва, 5/2. Уточните дату выдачи.",
           phone: "+7 863 333-28-30",
           tel: "tel:+78633332830"
         },
@@ -3291,8 +3277,10 @@
     const formatRub = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202F") + "\u00A0руб.";
     const formatPlainRub = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " руб.";
 
-    const navWarrantyLink = document.getElementById("nav-warranty-link");
-    const navVinLink = document.getElementById("nav-vin-link");
+    function buildVinQuote(rimName, rimSpec) {
+      const specText = rimSpec.replace("DIA ", "с\u00A0центральным отверстием\u00A0");
+      return `«У\u00A0меня Škoda Fabia II Monte Carlo 1.2\u00A0TSI. Проверьте по\u00A0VIN, подходят\u00A0ли диски ${rimName} (${specText}). Подберите болты и\u00A0примерьте передний диск до\u00A0установки шин».`;
+    }
 
     function updateSummer() {
       const rimIdx = Number(document.querySelector('input[name="summer-rim"]:checked')?.value || 0);
@@ -3304,7 +3292,9 @@
       document.getElementById("s-sum-rim-name").textContent = rim.name;
       document.getElementById("s-sum-rim-price").textContent = formatRub(rim.price);
       document.getElementById("s-sum-total").textContent = formatRub(total);
+      document.getElementById("tab-summer-price").textContent = formatRub(total);
       document.getElementById("s-sum-rim-link").href = rim.url;
+      document.getElementById("vin-quote-summer").textContent = buildVinQuote(rim.name, s.rimSpec);
 
       document.getElementById("s-kit-payload").value = [
         "Škoda Fabia II (5J) Monte Carlo 1.2 TSI — Лето R16",
@@ -3332,7 +3322,9 @@
       document.getElementById("w-sum-rim-name").textContent = rim.name;
       document.getElementById("w-sum-rim-price").textContent = formatRub(rim.price);
       document.getElementById("w-sum-total").textContent = formatRub(total);
+      document.getElementById("tab-winter-price").textContent = formatRub(total);
       document.getElementById("w-sum-rim-link").href = rim.url;
+      document.getElementById("vin-quote-winter").textContent = buildVinQuote(rim.name, w.rimSpec);
 
       document.getElementById("w-kit-payload").value = [
         "Škoda Fabia II (5J) Monte Carlo 1.2 TSI — Зима R15",
@@ -3357,7 +3349,6 @@
     // Accessible Tabs (selection follows focus; opt-in tests panel uses plain hidden)
     const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
     const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
-    let lastKitTab = tabs[0];
 
     function activateTab(selected, moveFocus = false) {
       tabs.forEach((tab, i) => {
@@ -3372,12 +3363,6 @@
           panels[i].hidden = "until-found";
         }
       });
-      if (selected.id === "tab-summer" || selected.id === "tab-winter") {
-        lastKitTab = selected;
-        const isWinter = selected.id === "tab-winter";
-        navWarrantyLink.setAttribute("href", isWinter ? "#warranty-winter" : "#warranty-summer");
-        navVinLink.setAttribute("href", isWinter ? "#vin-quote-winter" : "#vin-quote-summer");
-      }
       if (moveFocus) selected.focus();
     }
 
@@ -3466,22 +3451,13 @@
       });
     }
 
-    [navWarrantyLink, navVinLink].forEach((link) => {
+    document.querySelectorAll('.inline-jump').forEach((link) => {
       link.addEventListener("click", (e) => {
-        const href = link.getAttribute("href");
-        const target = document.querySelector(href);
+        const target = document.querySelector(link.getAttribute("href"));
         if (target) {
           e.preventDefault();
-          const switched = tabs[2] && tabs[2].getAttribute("aria-selected") === "true";
-          if (switched) {
-            activateTab(lastKitTab);
-          }
-          const doScroll = () => target.scrollIntoView({ behavior: "smooth", block: link === navVinLink ? "center" : "start" });
-          if (switched) {
-            requestAnimationFrame(doScroll);
-          } else {
-            doScroll();
-          }
+          const isVin = link.getAttribute("href").startsWith("#vin-quote-");
+          target.scrollIntoView({ behavior: "smooth", block: isVin ? "center" : "start" });
         }
       });
     });
